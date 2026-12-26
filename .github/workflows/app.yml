@@ -1,0 +1,125 @@
+name: App
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["*.md", "docs/**", "relay/**", "Marketing/**", "fastlane/**"]
+  pull_request:
+    paths-ignore: ["*.md", "docs/**", "relay/**", "Marketing/**", "fastlane/**"]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  demo:
+    name: Demo server
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/demo-media
+      - name: Test
+        working-directory: demo
+        run: |
+          npm start &
+          curl -sS --retry 20 --retry-delay 1 --retry-connrefused -o /dev/null http://127.0.0.1:15200/api/version
+          npm test
+      - uses: actions/upload-artifact@v7
+        with:
+          name: demo-media
+          retention-days: 1
+          path: |
+            demo/public/media
+            demo/data/live
+            demo/data/recordings.json
+
+  app:
+    name: Test
+    needs: demo
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app
+      DESTINATION: platform=iOS Simulator,name=iPhone 17,OS=27.0
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: demo-media
+          path: demo
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: demo/package-lock.json
+      - name: Start the demo server
+        working-directory: demo
+        run: |
+          npm ci
+          nohup npm start > "$RUNNER_TEMP/demo.log" 2>&1 &
+          curl -sS --retry 20 --retry-delay 1 --retry-connrefused -o /dev/null http://127.0.0.1:15200/api/version
+      - name: Create the project
+        run: |
+          brew install --quiet xcodegen
+          xcodegen
+      - uses: actions/cache@v6
+        with:
+          path: build/packages
+          key: packages-${{ hashFiles('project.yml') }}
+      - name: Build
+        run: >
+          xcodebuild build-for-testing -quiet -project Foretop.xcodeproj -scheme Foretop -destination "$DESTINATION"
+          -derivedDataPath build/test -clonedSourcePackagesDirPath build/packages
+      - name: Check translations
+        run: scripts/check-translations.sh build/test
+      - name: Unit tests
+        env:
+          TEST_RUNNER_DEMO_URL: http://127.0.0.1:15200
+        run: >
+          xcodebuild test-without-building -project Foretop.xcodeproj -scheme Foretop -destination "$DESTINATION"
+          -derivedDataPath build/test -clonedSourcePackagesDirPath build/packages
+          -parallel-testing-enabled NO -only-testing:ForetopTests -resultBundlePath build/results/unit.xcresult
+      - name: Accessibility tests
+        env:
+          TEST_RUNNER_STORE_URL: http://127.0.0.1:15200
+        run: >
+          xcodebuild test-without-building -project Foretop.xcodeproj -scheme Foretop -destination "$DESTINATION"
+          -derivedDataPath build/test -clonedSourcePackagesDirPath build/packages
+          -parallel-testing-enabled NO -collect-test-diagnostics never
+          -only-testing:ForetopUITests/AccessibilityTests -resultBundlePath build/results/accessibility.xcresult
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: |
+            build/results
+            ${{ runner.temp }}/demo.log
+          if-no-files-found: ignore
+
+  release-build:
+    name: Release build
+    runs-on: xcode-27
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app
+    steps:
+      - uses: actions/checkout@v7
+      - name: Create the project
+        run: |
+          brew install --quiet xcodegen
+          xcodegen
+      - uses: actions/cache@v6
+        with:
+          path: build/packages
+          key: packages-${{ hashFiles('project.yml') }}
+      - name: Archive without a certificate
+        run: |
+          xcodebuild archive -quiet -project Foretop.xcodeproj -scheme Foretop -destination "generic/platform=iOS" \
+            -archivePath build/Foretop.xcarchive -derivedDataPath build/release -clonedSourcePackagesDirPath build/packages CODE_SIGNING_ALLOWED=NO
+          scripts/add-entitlements.sh build/Foretop.xcarchive FHX8ZJ5FGY de.robinferch.foretop

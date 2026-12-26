@@ -1,0 +1,40 @@
+name: Demo
+
+on:
+  push:
+    branches: [main]
+    paths: ["demo/**", ".github/workflows/demo.yml", ".github/actions/demo-media/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: demo
+
+jobs:
+  deploy:
+    name: Deploy to Vercel
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - if: env.VERCEL_TOKEN == ''
+        run: echo "::notice::Skipped, the secret VERCEL_TOKEN isn't set. See CONTRIBUTING.md."
+      - if: env.VERCEL_TOKEN != ''
+        uses: actions/checkout@v7
+      - if: env.VERCEL_TOKEN != ''
+        uses: ./.github/actions/demo-media
+      - if: env.VERCEL_TOKEN != ''
+        name: Deploy
+        working-directory: demo
+        run: npx --yes vercel@69 deploy --prod --yes --token "$VERCEL_TOKEN"
+      - if: env.VERCEL_TOKEN != ''
+        name: Test what is live now
+        working-directory: demo
+        env:
+          DEMO_URL: https://foretop-demo.vercel.app
+          DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
+        run: npm test
