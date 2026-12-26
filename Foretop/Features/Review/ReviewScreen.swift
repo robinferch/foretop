@@ -218,7 +218,7 @@ struct ReviewRow: View {
             RemoteImage(path: item.thumbnailPath, maxPixels: 480)
                 .frame(width: 144, height: 84)
                 .overlay(alignment: .bottomTrailing) {
-                    Text(item.end_time.map { durationText($0 - item.start_time) } ?? String(localized: "Now"))
+                    Text(item.end_time.map { durationText(max(1, $0 - item.start_time)) } ?? String(localized: "Now"))
                         .font(.caption2.weight(.semibold).monospacedDigit())
                         .foregroundStyle(.white)
                         .padding(.horizontal, 6).padding(.vertical, 3)
