@@ -1,0 +1,140 @@
+name: Foretop
+options:
+  bundleIdPrefix: de.robinferch
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: false
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: FHX8ZJ5FGY
+    CODE_SIGN_STYLE: Automatic
+    APP_BUNDLE_ID: de.robinferch.foretop
+    PUSH_RELAY_URL: ""
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    STRING_CATALOG_GENERATE_SYMBOLS: NO
+packages:
+  WebRTC:
+    url: https://github.com/stasel/WebRTC
+    exactVersion: 159.0.0
+targets:
+  Foretop:
+    type: application
+    platform: iOS
+    sources:
+      - path: Foretop
+        excludes: [Resources/AppIcon.icon]
+      - path: Foretop/Resources/AppIcon.icon
+        type: file
+        buildPhase: resources
+      - Shared
+    dependencies:
+      - target: NotificationService
+      - package: WebRTC
+    entitlements:
+      path: Foretop/Foretop.entitlements
+      properties:
+        aps-environment: development
+        com.apple.security.application-groups: ["group.$(APP_BUNDLE_ID)"]
+        keychain-access-groups: ["$(AppIdentifierPrefix)$(APP_BUNDLE_ID)"]
+    info:
+      path: Foretop/Info.plist
+      properties:
+        CFBundleDisplayName: Foretop
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, de]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        AppBundleID: $(APP_BUNDLE_ID)
+        PushRelayURL: $(PUSH_RELAY_URL)
+        ITSAppUsesNonExemptEncryption: false
+        LSRequiresIPhoneOS: true
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+        UIBackgroundModes: [audio, remote-notification]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSMicrophoneUsageDescription: Foretop uses the microphone so you can talk through cameras that have a speaker.
+        NSPhotoLibraryAddUsageDescription: Foretop saves snapshots and clips you choose to your photo library.
+        NSLocalNetworkUsageDescription: Foretop connects to the Frigate server on your home network.
+        NSFaceIDUsageDescription: Foretop uses Face ID to keep your cameras private when App Lock is on.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+          NSAllowsLocalNetworking: true
+        CFBundleURLTypes:
+          - CFBundleURLName: $(APP_BUNDLE_ID)
+            CFBundleURLSchemes: [foretop]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        SWIFT_OBJC_BRIDGING_HEADER: Foretop/Live/MPEG1/Bridging-Header.h
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1,2"
+  NotificationService:
+    type: app-extension
+    platform: iOS
+    sources:
+      - NotificationService
+      - Shared
+    entitlements:
+      path: NotificationService/NotificationService.entitlements
+      properties:
+        com.apple.security.application-groups: ["group.$(APP_BUNDLE_ID)"]
+        keychain-access-groups: ["$(AppIdentifierPrefix)$(APP_BUNDLE_ID)"]
+    info:
+      path: NotificationService/Info.plist
+      properties:
+        CFBundleDisplayName: Foretop Alerts
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        AppBundleID: $(APP_BUNDLE_ID)
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+          NSAllowsLocalNetworking: true
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.usernotifications.service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).NotificationService
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).notifications
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+        TARGETED_DEVICE_FAMILY: "1,2"
+  ForetopTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: ForetopTests
+        excludes: [Fixtures]
+      - path: ForetopTests/Fixtures
+        buildPhase: resources
+    dependencies: [{target: Foretop}]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).tests
+        GENERATE_INFOPLIST_FILE: YES
+  ForetopUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [ForetopUITests]
+    dependencies: [{target: Foretop}]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).uitests
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Foretop:
+    build:
+      targets: {Foretop: all, NotificationService: all, ForetopTests: [test], ForetopUITests: [test]}
+    test:
+      targets: [ForetopTests, ForetopUITests]

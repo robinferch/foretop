@@ -1,0 +1,78 @@
+mqtt: {enabled: false}
+tls: {enabled: false}          # Caddy does https
+auth:
+  enabled: true
+  failed_login_rate_limit: "20/minute;200/hour"
+  trusted_proxies: [172.16.0.0/12]
+detectors:
+  cpu: {type: cpu, num_threads: 2}
+detect: {enabled: true, width: 640, height: 360, fps: 5}
+motion: {lightning_threshold: 1.0}   # the scenes start with a cut, which would pause detection
+record:
+  enabled: true
+  continuous: {days: 1}
+  motion: {days: 2}
+  alerts: {retain: {days: 3}}
+  detections: {retain: {days: 3}}
+snapshots: {enabled: true, retain: {default: 3}}
+semantic_search: {enabled: true, model_size: small}
+notifications: {enabled: true, email: mail@robinferch.me}
+birdseye: {enabled: true, mode: continuous}
+go2rtc:
+  streams:
+    path: rtsp://cams:8554/path
+    door: rtsp://cams:8554/door
+    gate: rtsp://cams:8554/gate
+    garden: rtsp://cams:8554/garden
+    pool: rtsp://cams:8554/pool
+camera_groups:
+  Front: {order: 1, icon: LuHouse, cameras: [path, door]}
+  Back: {order: 2, icon: LuTrees, cameras: [gate, garden, pool]}
+cameras:
+  path:
+    friendly_name: Front Path
+    ui: {order: 1}
+    ffmpeg:
+      inputs:
+        - {path: "rtsp://127.0.0.1:8554/path", input_args: preset-rtsp-restream, roles: [record]}
+        - {path: "rtsp://cams:8554/path", roles: [detect]}
+    objects: {track: [person]}
+    zones:
+      walkway: {friendly_name: Walkway, coordinates: "0.4,0.55,0.62,0.55,0.75,1,0.3,1"}
+    review: {alerts: {labels: [person]}}
+  door:
+    friendly_name: Front Door
+    ui: {order: 2}
+    ffmpeg:
+      inputs:
+        - {path: "rtsp://127.0.0.1:8554/door", input_args: preset-rtsp-restream, roles: [record]}
+        - {path: "rtsp://cams:8554/door", roles: [detect]}
+    objects: {track: [person]}
+    review: {alerts: {labels: [person]}}
+  gate:
+    friendly_name: Side Gate
+    ui: {order: 3}
+    ffmpeg:
+      inputs:
+        - {path: "rtsp://127.0.0.1:8554/gate", input_args: preset-rtsp-restream, roles: [record]}
+        - {path: "rtsp://cams:8554/gate", roles: [detect]}
+    objects: {track: [person]}
+    review: {alerts: {labels: [person]}}
+  garden:
+    friendly_name: Garden
+    ui: {order: 4}
+    ffmpeg:
+      inputs:
+        - {path: "rtsp://127.0.0.1:8554/garden", input_args: preset-rtsp-restream, roles: [record]}
+        - {path: "rtsp://cams:8554/garden", roles: [detect]}
+    objects: {track: [cat]}
+    review: {alerts: {labels: [cat]}}
+  pool:
+    friendly_name: Pool
+    ui: {order: 5}
+    ffmpeg:
+      inputs:
+        - {path: "rtsp://127.0.0.1:8554/pool", input_args: preset-rtsp-restream, roles: [record]}
+        - {path: "rtsp://cams:8554/pool", roles: [detect]}
+    objects: {track: [person]}
+version: 0.18-0

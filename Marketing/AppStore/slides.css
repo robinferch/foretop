@@ -1,0 +1,31 @@
+@font-face { font-family: Archivo; src: url(assets/Archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+* { box-sizing: border-box; margin: 0; }
+body { background: #ddd; font-family: Archivo, sans-serif; }
+.slide { position: relative; overflow: hidden; }
+.iphone { width: 1320px; height: 2868px; }
+.ipad { width: 2752px; height: 2064px; }
+.single .slide { position: fixed; inset: 0; }
+.bone { background: #f2efe6; color: #051213; }
+.night { background: #0d2022; color: #f2efe6; }
+.green { background: #0b7a5c; color: #fff; }
+
+h1 { position: absolute; font-weight: 650; font-stretch: 112%; letter-spacing: -.022em; line-height: 1.06; text-wrap: balance; }
+.iphone h1 { left: 96px; right: 80px; font-size: 118px; }
+.iphone .top { top: 124px; }
+.iphone .bottom { bottom: 150px; }
+.ipad h1 { left: 150px; right: 150px; top: 142px; font-size: 116px; }
+
+/* A plain device outline around an untouched screen. */
+.device { position: absolute; background: #0a0c0d; }
+.iphone .device { left: 96px; width: 1128px; padding: 26px; border-radius: 182px; }
+.iphone .device .screen { border-radius: 156px; }
+.ipad .device { left: 150px; width: 2452px; padding: 52px; border-radius: 108px; }
+.ipad .device .screen { border-radius: 58px; }
+.screen { position: relative; overflow: hidden; }
+.screen img { display: block; width: 100%; }
+.low { top: 560px; }
+.high { bottom: 560px; }
+.ipad .device { top: 400px; }
+
+/* Simulator pictures leave password fields empty; a device shows dots. */
+.dots { position: absolute; left: 9.1%; font: 600 27px/1 -apple-system, system-ui; letter-spacing: 1px; color: #000; transform: translateY(-50%); }

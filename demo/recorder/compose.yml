@@ -1,0 +1,14 @@
+# A real Frigate watching the sample scenes. The demo server's detections come from here.
+name: foretop-demo
+services:
+  cams:
+    image: bluenviron/mediamtx:latest-ffmpeg
+    volumes: ["./cams.yml:/mediamtx.yml:ro", "../.work:/scenes:ro"]
+  frigate:
+    image: ghcr.io/blakeblackshear/frigate:0.18.4
+    depends_on: [cams]
+    shm_size: 512mb
+    ports: ["127.0.0.1:15100:5000"]
+    volumes: ["config:/config", "media:/media/frigate", "./config.yml:/seed.yml:ro"]
+    entrypoint: [/bin/sh, -c, "cp /seed.yml /config/config.yml && exec /init"]
+volumes: {config: {}, media: {}}

@@ -1,0 +1,39 @@
+Foretop is a native iPhone and iPad app for Frigate, the network video recorder you host yourself. Add your server and you have your cameras, recordings and settings with you.
+
+You need your own Frigate server, version 0.18 or later, or access to one. Foretop doesn't come with cameras, storage or a cloud service.
+
+LIVE
+• All cameras on one screen, with your camera groups and Birdseye
+• Full-screen video with zoom, sound and Picture in Picture
+• Pan, tilt and zoom, presets, and talking through cameras with a speaker
+• Turn detection, recording, snapshots and alerts on or off for each camera
+
+REVIEW
+• Alerts, detections and motion for any day, with moving previews
+• Drag along the timeline to run through a whole day in seconds
+• Play recordings at up to 16× speed
+• Save and share clips, export them and collect them in cases
+
+EXPLORE
+• Every tracked object with its picture, clip and path through the frame
+• Search by description if semantic search is on
+• Name faces, sort classification pictures and find license plates
+
+SETTINGS
+• Change Frigate's settings for all cameras or just one, with an explanation for each
+• Draw zones and masks with your finger
+• Edit the configuration file, manage users and roles, read logs and system statistics
+
+GETTING TO YOUR SERVER
+• Sign in with your Frigate account
+• Add your own headers for proxies such as Cloudflare Access, Authelia or Pangolin
+• Use a client certificate for servers that ask for one (mTLS)
+• Set a second address for your home network
+• Several servers, and App Lock with Face ID
+
+ALERTS
+Frigate can send alerts to your iPhone and iPad with a picture. They are encrypted on your server and only your device can read them. This needs a small relay, which you can run yourself. Instructions are on the support page.
+
+Foretop has no account, no ads and no analytics. The source code is public under the MIT license.
+
+Foretop is an independent project. It isn't made by or affiliated with Frigate, Inc. Frigate is a trademark of Frigate, Inc.

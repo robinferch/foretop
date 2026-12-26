@@ -1,0 +1,18 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSFaceIDUsageDescription" : { "extractionState" : "manual", "localizations" : {
+      "de" : { "stringUnit" : { "state" : "translated", "value" : "Foretop nutzt Face ID, damit deine Kameras privat bleiben, wenn die App-Sperre an ist." } },
+      "en" : { "stringUnit" : { "state" : "translated", "value" : "Foretop uses Face ID to keep your cameras private when App Lock is on." } } } },
+    "NSLocalNetworkUsageDescription" : { "extractionState" : "manual", "localizations" : {
+      "de" : { "stringUnit" : { "state" : "translated", "value" : "Foretop verbindet sich mit dem Frigate-Server in deinem Heimnetz." } },
+      "en" : { "stringUnit" : { "state" : "translated", "value" : "Foretop connects to the Frigate server on your home network." } } } },
+    "NSMicrophoneUsageDescription" : { "extractionState" : "manual", "localizations" : {
+      "de" : { "stringUnit" : { "state" : "translated", "value" : "Foretop nutzt das Mikrofon, damit du über Kameras mit Lautsprecher sprechen kannst." } },
+      "en" : { "stringUnit" : { "state" : "translated", "value" : "Foretop uses the microphone so you can talk through cameras that have a speaker." } } } },
+    "NSPhotoLibraryAddUsageDescription" : { "extractionState" : "manual", "localizations" : {
+      "de" : { "stringUnit" : { "state" : "translated", "value" : "Foretop sichert ausgewählte Schnappschüsse und Clips in deiner Fotomediathek." } },
+      "en" : { "stringUnit" : { "state" : "translated", "value" : "Foretop saves snapshots and clips you choose to your photo library." } } } }
+  },
+  "version" : "1.0"
+}

@@ -1,0 +1,26 @@
+Foretop is a client for Frigate, a network video recorder that people host themselves. The app contains no video of its own. It needs a server, so we keep a demo server running for you.
+
+HOW TO SIGN IN
+1. Open the app and tap "Connect to Frigate".
+2. Address: https://foretop-demo.vercel.app
+3. User name and password: see the sign-in information of this review.
+4. Tap "Connect".
+
+The demo server plays stock footage of a front path, a door, a gate, a garden and a pool on a loop, as if it were live. Visits by a courier and a cat are repeated through the day, so there is always something to review. You can change settings and delete things. The demo forgets changes after a while, which is intended.
+
+GOOD PLACES TO LOOK
+- Live: tap a camera for full controls.
+- Review: tap an alert, then drag the timeline.
+- Search: type "courier" or "cat".
+- More > Frigate Settings: all of Frigate's settings. Masks and zones lets you draw a zone.
+
+PERMISSIONS
+- Local network: many people run the server at home. The demo server doesn't need it.
+- Microphone: only for talking through cameras with a speaker. The demo cameras have none.
+- Notifications: alerts need a relay server that belongs to the person using the app, so the demo can't send any.
+- Arbitrary loads: servers at home often have no public certificate, or only http. The person chooses the address.
+- Background audio: Picture in Picture and camera sound.
+
+Custom headers and client certificates are optional and for people whose server is behind an access proxy. A second demo address needs a header: https://foretop-demo-proxy.vercel.app with the header X-Demo-Access. Its value is in the sign-in information, after the password.
+
+Contact: mail@robinferch.me

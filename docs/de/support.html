@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support für Foretop</title>
+<meta name="description" content="So verbindest du Foretop mit deinem Frigate-Server, schaltest Mitteilungen ein und löst Probleme.">
+<meta property="og:title" content="Support für Foretop">
+<meta property="og:description" content="So verbindest du Foretop mit deinem Frigate-Server, schaltest Mitteilungen ein und löst Probleme.">
+<meta property="og:image" content="https://robinferch.github.io/foretop/assets/share.jpg">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="alternate" hreflang="en" href="https://robinferch.github.io/foretop/support.html">
+<link rel="alternate" hreflang="de" href="https://robinferch.github.io/foretop/de/support.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt</a>
+<header>
+<a class="name" href="./"><img src="../assets/icon.svg" width="36" height="36" alt="">Foretop</a>
+<nav><a href="support.html">Support</a><a href="privacy.html">Datenschutz</a><a href="https://github.com/robinferch/foretop">Quellcode</a><a href="../support.html" hreflang="en">English</a></nav>
+</header>
+<main id="content">
+<article><h1>Support</h1>
+<p>Wenn dir hier nichts hilft, schreib an <a href="mailto:mail@robinferch.me">mail@robinferch.me</a> oder <a href="https://github.com/robinferch/foretop/issues">eröffne ein Issue auf GitHub</a>. Issues sind öffentlich, lass Adressen und Passwörter also bitte weg.</p>
+<h2>Mit deinem Server verbinden</h2>
+<ol><li>Gib die Adresse ein, die du auch im Browser nutzt, zum Beispiel <code>https://frigate.example.com</code>. Zu Hause ist das meist <code>https://</code> mit der IP-Adresse des Servers und Port 8971.</li><li>Gib deinen Benutzernamen und dein Passwort für Frigate ein. Lass beides leer, wenn die Anmeldung ausgeschaltet ist oder dein Proxy dich anmeldet.</li><li>Tippe auf „Verbinden“. Nutzt der Server ein eigenes Zertifikat, zeigt Foretop es an und fragt, ob du ihm vertraust.</li></ol>
+<p>Foretop ist für Frigate ab Version 0.18 gemacht.</p>
+<h2>Server hinter einem Proxy</h2>
+<p>Öffne „Eigene Header“ und trag ein, was dein Proxy erwartet. Vorlagen gibt es für Cloudflare Access (ein Service-Token), Pangolin und Authorization. Die Header gehen mit jeder Anfrage hinaus, auch bei Video, und zwar vor der Anmeldung bei Frigate.</p>
+<p>Zeigt dein Proxy eine Anmeldeseite und bietet weder Tokens noch Header für Apps, kommt Foretop nicht daran vorbei.</p>
+<h2>Client-Zertifikate (mTLS)</h2>
+<p>Exportiere das Zertifikat mit privatem Schlüssel als .p12- oder .pfx-Datei, sichere sie in der App „Dateien“ und importiere sie unter „Client-Zertifikat“. Foretop fragt einmal nach dem Passwort der Datei und legt das Zertifikat im Schlüsselbund dieses Geräts ab.</p>
+<h2>Adresse im Heimnetz</h2>
+<p>Hat dein Server zu Hause eine zweite Adresse, trag sie unter „Adresse im Heimnetz“ ein. Foretop versucht sie zuerst und nutzt die Hauptadresse, wenn sie nicht erreichbar ist. iOS fragt einmal, ob die App das lokale Netzwerk nutzen darf.</p>
+<h2>Mitteilungen</h2>
+<p>Apple stellt Mitteilungen nur von Servern zu, die einen Schlüssel vom Herausgeber der App haben. Das übernimmt ein kleines Relay. Es reicht weiter, was Frigate schickt. Die Mitteilungen sind verschlüsselt, das Relay kann sie nicht lesen.</p>
+<ul><li>In Frigate müssen Benachrichtigungen eingeschaltet sein, mit einer E-Mail-Adresse.</li><li>Frigate muss das Relay über https auf Port 443 erreichen.</li><li>Öffne in Foretop „Mehr“ und dann „Mitteilungen“, trag die Adresse des Relays ein und schalte Mitteilungen ein.</li></ul>
+<p><a href="https://github.com/robinferch/foretop/tree/main/relay#readme">So betreibst du das Relay</a> (auf Englisch)</p>
+<h2>Häufige Probleme</h2>
+<p><strong>Live-Video bleibt schwarz.</strong> Prüfe die Kamera zuerst in der Weboberfläche von Frigate. Läuft sie dort, öffne sie in Foretop und wähle in den Ansichtsoptionen einen anderen Stream oder Player.</p>
+<p><strong>Eine Aufnahme fehlt.</strong> Frigate behält Aufnahmen nur so lange, wie es eingestellt ist. Graue Bereiche in der Zeitleiste wurden nicht aufgenommen.</p>
+<p><strong>Die Suche per Beschreibung findet nichts.</strong> In Frigate muss die semantische Suche eingeschaltet sein, und Frigate braucht etwas Zeit, um ältere Objekte zu erfassen.</p>
+<p><strong>Die Servereinstellungen fehlen.</strong> Nur Konten mit der Rolle „admin“ können Einstellungen ändern.</p>
+<p><strong>Die App-Sperre lässt mich nicht hinein.</strong> Sie nutzt Face ID, Touch ID oder den Code deines Geräts. Ist nichts davon eingerichtet, hol das in den iOS-Einstellungen nach.</p></article>
+</main>
+<footer>
+<p>Foretop ist ein unabhängiges Projekt und gehört nicht zu Frigate, Inc. Frigate ist eine Marke von Frigate, Inc.</p>
+<p>Die Bilder zeigen Archivvideos von <a href="https://mixkit.co/license/#videoFree">Mixkit</a>. <a href="mailto:mail@robinferch.me">mail@robinferch.me</a></p>
+</footer>
+</body>
+</html>

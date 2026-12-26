@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foretop: Frigate auf iPhone und iPad</title>
+<meta name="description" content="Eine native App für iPhone und iPad für Frigate, den Netzwerk-Videorekorder, den du selbst betreibst.">
+<meta property="og:title" content="Foretop: Frigate auf iPhone und iPad">
+<meta property="og:description" content="Eine native App für iPhone und iPad für Frigate, den Netzwerk-Videorekorder, den du selbst betreibst.">
+<meta property="og:image" content="https://robinferch.github.io/foretop/assets/share.jpg">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="alternate" hreflang="en" href="https://robinferch.github.io/foretop/">
+<link rel="alternate" hreflang="de" href="https://robinferch.github.io/foretop/de/">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt</a>
+<header>
+<a class="name" href="./"><img src="../assets/icon.svg" width="36" height="36" alt="">Foretop</a>
+<nav><a href="support.html">Support</a><a href="privacy.html">Datenschutz</a><a href="https://github.com/robinferch/foretop">Quellcode</a><a href="../" hreflang="en">English</a></nav>
+</header>
+<main id="content">
+
+<section class="intro">
+<h1>Deine Frigate-Kameras auf iPhone und iPad</h1>
+<p>Foretop ist eine native App für Frigate, den Netzwerk-Videorekorder, den du selbst betreibst. Schau live zu, geh durch Aufnahmen und ändere Einstellungen, ohne die Weboberfläche zu öffnen.</p>
+<p>Im App Store gibt es Foretop noch nicht. Bis dahin kannst du die App <a href="https://github.com/robinferch/foretop#building">selbst bauen</a>.</p>
+</section>
+<img class="tablet" src="../assets/de-ipad.webp" width="1600" height="1200" alt="Foretop auf dem iPad mit sechs Live-Kameras. Ein Kurier kommt durch den Vorgarten.">
+<section class="row">
+<div><h2>Mit dem Finger durch den Tag</h2><p>Zieh an der Zeitleiste, und das Bild läuft mit. Breite Balken bedeuten Bewegung, ein roter Punkt steht für einen Alarm. Lass los, und die Aufnahme spielt ab dort.</p><p>Clips kannst du sichern, teilen oder auf dem Server exportieren.</p></div>
+<img class="phone" src="../assets/de-recording.webp" width="660" height="1434" alt="Aufnahme einer Lieferung an der Haustür, darunter die Zeitleiste" loading="lazy">
+</section>
+<section class="row">
+<div><h2>Nachsehen, was los war</h2><p>Alarme, Erkennungen und Bewegung sind nach Stunden sortiert. Ein Tipp spielt sie ab und markiert sie als geprüft.</p><p>Ist in Frigate die semantische Suche an, kannst du beschreiben, was du suchst.</p></div>
+<img class="phone" src="../assets/de-review.webp" width="660" height="1434" alt="Liste der Alarme der letzten 24 Stunden" loading="lazy">
+</section>
+<section class="row">
+<div><h2>Vorbei an der eigenen Haustür</h2><p>Viele Server stehen hinter einem Zugangsproxy. Foretop schickt auf Wunsch eigene Header mit jeder Anfrage, etwa für Cloudflare Access, Authelia oder Pangolin, und weist sich mit einem Client-Zertifikat aus (mTLS). Erst danach kommt die Anmeldung bei Frigate.</p><p>Zu Hause kann die App eine zweite Adresse in deinem Netz nutzen.</p></div>
+<img class="phone" src="../assets/de-proxy.webp" width="660" height="1434" alt="Verbindungseinstellungen mit eigenen Headern und Client-Zertifikat" loading="lazy">
+</section>
+<section class="row">
+<div><h2>Frigate einstellen</h2><p>Einstellungen für alle Kameras oder nur eine, Zonen und Masken, die du ins Bild zeichnest, Benutzer und Rollen, Protokolle, Gesichter und Klassifizierung. Auch einen Editor für die Konfigurationsdatei gibt es.</p></div>
+<img class="phone" src="../assets/de-zones.webp" width="660" height="1434" alt="Eine Zone im Bild eines Vorgartens" loading="lazy">
+</section>
+<section class="text">
+<h2>Was du brauchst</h2>
+<ul><li>Frigate ab Version 0.18</li><li>Ein iPhone oder iPad mit iOS oder iPadOS 26</li><li>Für Mitteilungen: ein kleines Relay, das in Docker läuft</li></ul>
+<p>Foretop hat kein Konto, keine Werbung und keine Analyse. Die App spricht nur mit deinem Server, bis auf wenige Fälle, die in der <a href="privacy.html">Datenschutzerklärung</a> stehen.</p>
+</section>
+</main>
+<footer>
+<p>Foretop ist ein unabhängiges Projekt und gehört nicht zu Frigate, Inc. Frigate ist eine Marke von Frigate, Inc.</p>
+<p>Die Bilder zeigen Archivvideos von <a href="https://mixkit.co/license/#videoFree">Mixkit</a>. <a href="mailto:mail@robinferch.me">mail@robinferch.me</a></p>
+</footer>
+</body>
+</html>

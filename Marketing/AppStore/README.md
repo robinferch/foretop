@@ -1,0 +1,41 @@
+# App Store pictures and videos
+
+Everything here shows the real app on the demo server in `demo/`. The texts are in `fastlane/metadata`.
+
+| In `export/en-US` and `export/de-DE` | Size | Where it goes in App Store Connect |
+| --- | --- | --- |
+| `01` to `07` | 1320 × 2868 | Screenshots, iPhone 6.9" |
+| `ipad-01` to `ipad-05` | 2752 × 2064 | Screenshots, iPad 13" |
+| `preview-iphone.mp4` | 886 × 1920, 29.5 s | App preview, iPhone 6.9" |
+| `preview-ipad.mp4` | 1600 × 1200, 29.8 s | App preview, iPad 13" |
+| `header.mp4`, `header.png` | 3840 × 1646, 15 s | Header of the product page |
+| `search.mp4` | 3240 × 2160, 15 s | Search results |
+| `universal.png` | 5244 × 2950 | Universal image |
+
+`header.mp4` and `search.mp4` loop without a visible seam and have no sound. Choose a poster frame at about 5 seconds, when the courier is in the picture. The videos aren't in the repository because of their size; `video.sh` makes them.
+
+## Making them again
+
+1. `cd demo && npm install && ./build.sh && npm start`
+2. `xcodegen`, then `IPHONE=<udid> IPAD=<udid> ./capture.sh` with an iPhone and an iPad simulator. The iPad's status bar follows the simulator's own language, so set that to German for the German pictures.
+3. `./export.sh` for the pictures, `./video.sh` for the videos. Both need Chrome and ffmpeg.
+
+Headlines are in `slides.js`, cuts in `video.sh`.
+
+## Style
+
+One plain sentence per picture, in sentence case. Solid brand colors. The device stands straight and shows an untouched screen, except for the dots in secret fields, which the simulator leaves out. No badges, ratings, prices or web addresses.
+
+Font: Archivo, SIL Open Font License, in `assets/OFL.txt`. Footage: [Mixkit](https://mixkit.co/license/#videoFree).
+
+## App privacy
+
+Answer "Data Not Collected". The app sends data only to the server the person enters, and alerts pass through a relay encrypted and aren't kept.
+
+## Other answers in App Store Connect
+
+- Category: Utilities. Second category: Photo & Video.
+- Age rating: no to everything. The app shows only the person's own cameras.
+- Encryption: only what iOS provides and standard algorithms, exempt. `ITSAppUsesNonExemptEncryption` is already set to false.
+- Third-party content: yes, with permission. Setting names and their translations come from Frigate under the MIT license.
+- Review notes and the demo account: see `demo/README.md`.

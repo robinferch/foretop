@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy for Foretop</title>
+<meta name="description" content="What data Foretop handles and where it goes.">
+<meta property="og:title" content="Privacy policy for Foretop">
+<meta property="og:description" content="What data Foretop handles and where it goes.">
+<meta property="og:image" content="https://robinferch.github.io/foretop/assets/share.jpg">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="alternate" hreflang="en" href="https://robinferch.github.io/foretop/privacy.html">
+<link rel="alternate" hreflang="de" href="https://robinferch.github.io/foretop/de/privacy.html">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+<a class="name" href="./"><img src="assets/icon.svg" width="36" height="36" alt="">Foretop</a>
+<nav><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="https://github.com/robinferch/foretop">Source code</a><a href="de/privacy.html" hreflang="de">Deutsch</a></nav>
+</header>
+<main id="content">
+<article><h1>Privacy policy</h1>
+<p>For the Foretop app for iPhone and iPad and for this website. Last changed on 26 December 2026.</p>
+<p><strong>In short:</strong> Foretop connects to the Frigate servers you add. It has no account, no advertising and no analytics. The publisher doesn't receive your video, your sign-in details or information about how you use the app.</p>
+<h2>Who is responsible</h2>
+<p>Robin Ferch<br><a href="mailto:mail@robinferch.me">mail@robinferch.me</a></p>
+<h2>What the app stores on your device</h2>
+<ul><li>The names and addresses of your servers, your display settings and saved searches.</li><li>Your username, password, custom headers, client certificate and notification keys. These are in the iOS Keychain on this device only. They aren't part of iCloud Keychain.</li><li>Pictures from your cameras, briefly, so screens load faster.</li></ul>
+<p>You choose what to enter, and nothing works without a server address. Removing a server in the app deletes its sign-in details. iOS can keep Keychain entries after you delete an app, so remove your servers in Foretop first.</p>
+<h2>What the app sends to your server</h2>
+<p>Everything you do in Foretop goes straight to your own Frigate server: sign-in details, settings, searches, photos you add for face recognition and your voice when you talk through a camera. Whoever runs that server decides what happens to this data. If you run it yourself, that's you.</p>
+<h2>Other services</h2>
+<ul><li><strong>Talking through a camera.</strong> To find a route to your server, the app asks a public Google server (STUN) for your current internet address. Google sees your IP address. No audio or video goes to Google. This happens only when you use talk or choose WebRTC for live video.</li><li><strong>Alerts.</strong> If you turn on alerts, Apple delivers them, using an address Apple gives your device. A relay passes them from your server to Apple. The relay sees your device's push address, a random number for your server, the IP address of the sender and the time. Alerts are encrypted on your server and only your device can read them. The relay doesn't store push addresses or alerts. It remembers which alert addresses you turned off, as a code that can't be turned back into the address. You choose the relay. It can be your own or one run by someone else, who is then responsible for it.</li><li><strong>Links.</strong> Links to Frigate's documentation open in your browser, where that site's own policy applies.</li></ul>
+<h2>Permissions</h2>
+<p>iOS asks before the app uses any of these, and you can change your mind in Settings.</p>
+<ul><li><strong>Local network</strong>, to reach a server at home.</li><li><strong>Notifications</strong>, for alerts.</li><li><strong>Microphone</strong>, only while you talk through a camera.</li><li><strong>Adding to Photos</strong>, when you save a snapshot or clip. The app can't see your photo library. When you pick a photo, iOS shares only that one.</li><li><strong>Face ID</strong>, if you turn on App Lock. iOS tells the app only whether it worked.</li></ul>
+<h2>This website</h2>
+<p>The website sets no cookies and has no analytics. It is hosted by GitHub, which records visitors' IP addresses for security. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
+<p>If you send an email or open an issue on GitHub, your message is used to answer you. Issues on GitHub are public.</p>
+<h2>Your rights</h2>
+<p>You can ask what personal data is held about you, and have it corrected or deleted. You can object to its use, and complain to a data protection authority. Because the app sends nothing to the publisher, there is usually nothing to look up except messages you sent.</p>
+<p>The legal bases under the GDPR are providing the app you asked for (Article 6(1)(b)), your consent for permissions (Article 6(1)(a)) and the legitimate interest in answering messages and keeping the website secure (Article 6(1)(f)).</p>
+<h2>Recording other people</h2>
+<p>Cameras can record people who don't know about it. You are responsible for following the law where you live.</p>
+<h2>Changes</h2>
+<p>Changes appear on this page with a new date. Earlier versions are in the <a href="https://github.com/robinferch/foretop/commits/main/Foretop/Resources/Privacy.md">project's history</a>.</p></article>
+</main>
+<footer>
+<p>Foretop is an independent project. It isn't made by or affiliated with Frigate, Inc. Frigate is a trademark of Frigate, Inc.</p>
+<p>The pictures show stock footage from <a href="https://mixkit.co/license/#videoFree">Mixkit</a>. <a href="mailto:mail@robinferch.me">mail@robinferch.me</a></p>
+</footer>
+</body>
+</html>

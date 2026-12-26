@@ -1,0 +1,8 @@
+{
+  "name": "foretop-demo",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "scripts": { "start": "node local.mjs", "test": "node --test" },
+  "dependencies": { "ws": "^8.18.0" }
+}

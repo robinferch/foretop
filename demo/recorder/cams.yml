@@ -1,0 +1,6 @@
+# Plays every scene as an RTSP camera, over and over.
+paths:
+  "~^(path|door|gate|garden|pool)$":
+    runOnDemand: ffmpeg -v error -re -stream_loop -1 -i /scenes/$MTX_PATH.mp4 -c copy -f rtsp rtsp://localhost:$RTSP_PORT/$MTX_PATH
+    runOnDemandRestart: yes
+    runOnDemandStartTimeout: 20s

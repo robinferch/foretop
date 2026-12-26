@@ -1,0 +1,39 @@
+Foretop ist eine native App für iPhone und iPad für Frigate, den Netzwerk-Videorekorder, den du selbst betreibst. Füge deinen Server hinzu, und du hast Kameras, Aufnahmen und Einstellungen dabei.
+
+Du brauchst einen eigenen Frigate-Server ab Version 0.18 oder Zugang zu einem. Kameras, Speicherplatz oder ein Cloud-Dienst gehören nicht zu Foretop.
+
+LIVE
+• Alle Kameras auf einem Bildschirm, mit deinen Kameragruppen und Birdseye
+• Video im Vollbild mit Zoom, Ton und Bild-in-Bild
+• Schwenken, neigen und zoomen, Positionen abrufen und über Kameras mit Lautsprecher sprechen
+• Erkennung, Aufnahme, Schnappschüsse und Alarme für jede Kamera ein- und ausschalten
+
+PRÜFEN
+• Alarme, Erkennungen und Bewegung für jeden Tag, mit bewegter Vorschau
+• Zieh an der Zeitleiste und sieh einen ganzen Tag in Sekunden
+• Aufnahmen mit bis zu 16-facher Geschwindigkeit
+• Clips sichern und teilen, exportieren und in Fällen sammeln
+
+ERKUNDEN
+• Jedes verfolgte Objekt mit Bild, Clip und Weg durchs Bild
+• Suche per Beschreibung, wenn die semantische Suche eingeschaltet ist
+• Gesichter benennen, Bilder für die Klassifizierung sortieren und Kennzeichen finden
+
+EINSTELLUNGEN
+• Frigate für alle Kameras oder nur für eine einstellen, mit Erklärung zu jeder Einstellung
+• Zonen und Masken mit dem Finger zeichnen
+• Konfigurationsdatei bearbeiten, Benutzer und Rollen verwalten, Protokolle und Systemwerte lesen
+
+DER WEG ZU DEINEM SERVER
+• Mit deinem Frigate-Konto anmelden
+• Eigene Header für Proxys wie Cloudflare Access, Authelia oder Pangolin
+• Client-Zertifikat für Server, die eines verlangen (mTLS)
+• Zweite Adresse für dein Heimnetz
+• Mehrere Server und App-Sperre mit Face ID
+
+MITTEILUNGEN
+Frigate kann dir Alarme mit Bild auf iPhone und iPad schicken. Dein Server verschlüsselt sie, und nur dein Gerät kann sie lesen. Dafür ist ein kleines Relay nötig, das du selbst betreiben kannst. Eine Anleitung steht auf der Support-Seite.
+
+Foretop hat kein Konto, keine Werbung und keine Analyse. Der Quellcode ist öffentlich und steht unter der MIT-Lizenz.
+
+Foretop ist ein unabhängiges Projekt und gehört nicht zu Frigate, Inc. Frigate ist eine Marke von Frigate, Inc.

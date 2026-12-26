@@ -1,0 +1,1 @@
+kamera,überwachung,sicherheit,cctv,video,rekorder,rtsp,selfhosted,go2rtc,bewegung,erkennung,ip

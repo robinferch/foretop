@@ -1,0 +1,18 @@
+services:
+  relay:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"   # put your reverse proxy with https in front
+    environment:
+      PUBLIC_URL: ${PUBLIC_URL:?set it in .env}
+      APNS_KEY_ID: ${APNS_KEY_ID:?set it in .env}
+      APNS_TEAM_ID: ${APNS_TEAM_ID:-FHX8ZJ5FGY}
+      APNS_TOPIC: ${APNS_TOPIC:-de.robinferch.foretop}
+      ACCESS_KEY: ${ACCESS_KEY:-}
+      TRUST_PROXY: "true"
+    volumes:
+      - ./apns.p8:/run/secrets/apns.p8:ro
+      - data:/data
+volumes:
+  data:

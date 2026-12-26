@@ -1,0 +1,23 @@
+.DS_Store
+*.xcodeproj
+build/
+DerivedData/
+xcuserdata/
+.swiftpm/
+node_modules/
+*.p8
+*.p12
+.env
+.env.*
+!.env.example
+.vercel
+
+# Made by demo/build.sh from the footage it downloads
+demo/.work/
+demo/public/media/*
+!demo/public/media/objects/
+demo/data/live/
+
+# Screen recordings for the App Store videos, see Marketing/AppStore/README.md
+Marketing/AppStore/footage/
+Marketing/AppStore/export/**/*.mp4

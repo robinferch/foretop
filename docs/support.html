@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support for Foretop</title>
+<meta name="description" content="How to connect Foretop to your Frigate server, turn on alerts and solve problems.">
+<meta property="og:title" content="Support for Foretop">
+<meta property="og:description" content="How to connect Foretop to your Frigate server, turn on alerts and solve problems.">
+<meta property="og:image" content="https://robinferch.github.io/foretop/assets/share.jpg">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="alternate" hreflang="en" href="https://robinferch.github.io/foretop/support.html">
+<link rel="alternate" hreflang="de" href="https://robinferch.github.io/foretop/de/support.html">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+<a class="name" href="./"><img src="assets/icon.svg" width="36" height="36" alt="">Foretop</a>
+<nav><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="https://github.com/robinferch/foretop">Source code</a><a href="de/support.html" hreflang="de">Deutsch</a></nav>
+</header>
+<main id="content">
+<article><h1>Support</h1>
+<p>If something here doesn't help, write to <a href="mailto:mail@robinferch.me">mail@robinferch.me</a> or <a href="https://github.com/robinferch/foretop/issues">open an issue on GitHub</a>. Issues are public, so please leave out addresses and passwords.</p>
+<h2>Connect to your server</h2>
+<ol><li>Enter the address you use in the browser, for example <code>https://frigate.example.com</code>. At home it's usually <code>https://</code> with the server's IP address and port 8971.</li><li>Enter your Frigate user name and password. Leave both empty if login is turned off or your proxy signs you in.</li><li>Tap Connect. If the server uses its own certificate, Foretop shows it and asks whether you trust it.</li></ol>
+<p>Foretop is made for Frigate 0.18 and later.</p>
+<h2>Servers behind a proxy</h2>
+<p>Open Custom headers and add what your proxy expects. There are templates for Cloudflare Access (a service token), Pangolin and Authorization. The headers go out with every request, including video, before the Frigate login.</p>
+<p>If your proxy shows a sign-in page and has no tokens or headers for apps, Foretop can't get past it.</p>
+<h2>Client certificates (mTLS)</h2>
+<p>Export the certificate with its private key as a .p12 or .pfx file, save it in the Files app and import it under Client certificate. Foretop asks for the file's password once and keeps the certificate in the Keychain of this device.</p>
+<h2>Home network address</h2>
+<p>If your server has a second address at home, enter it under Home network address. Foretop tries it first and uses the main address when it can't be reached. iOS asks once whether the app may use the local network.</p>
+<h2>Alerts</h2>
+<p>Apple delivers alerts only from servers that hold a key from the app's publisher. A small relay does that job and passes on what Frigate sends. The alerts are encrypted, so the relay can't read them.</p>
+<ul><li>Notifications have to be turned on in Frigate, with an email address.</li><li>Frigate needs to reach the relay over https on port 443.</li><li>In Foretop, open More, then Notifications, enter the relay's address and turn on alerts.</li></ul>
+<p><a href="https://github.com/robinferch/foretop/tree/main/relay#readme">How to run the relay</a></p>
+<h2>Common problems</h2>
+<p><strong>Live video stays black.</strong> Check the camera in Frigate's web interface first. If it works there, open the camera in Foretop and try another stream or player in the view options.</p>
+<p><strong>A recording is missing.</strong> Frigate keeps recordings only as long as its settings say. Gray areas in the timeline weren't recorded.</p>
+<p><strong>Searching by description finds nothing.</strong> Semantic search has to be on in Frigate, and Frigate needs some time to index older objects.</p>
+<p><strong>The server settings aren't there.</strong> Only accounts with the admin role can change settings.</p>
+<p><strong>I'm locked out by App Lock.</strong> App Lock uses Face ID, Touch ID or your device passcode. If none is set up, turn one on in iOS Settings.</p></article>
+</main>
+<footer>
+<p>Foretop is an independent project. It isn't made by or affiliated with Frigate, Inc. Frigate is a trademark of Frigate, Inc.</p>
+<p>The pictures show stock footage from <a href="https://mixkit.co/license/#videoFree">Mixkit</a>. <a href="mailto:mail@robinferch.me">mail@robinferch.me</a></p>
+</footer>
+</body>
+</html>

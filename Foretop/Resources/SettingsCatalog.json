@@ -1,0 +1,978 @@
+{
+ "detect": {
+  "base": {
+   "fieldOrder": [
+    "enabled",
+    "width",
+    "height",
+    "fps",
+    "min_initialized",
+    "max_disappeared",
+    "annotation_offset",
+    "stationary",
+    "stationary.interval",
+    "stationary.threshold",
+    "stationary.max_frames"
+   ],
+   "hiddenFields": [
+    "enabled_in_config"
+   ],
+   "advancedFields": [
+    "min_initialized",
+    "max_disappeared",
+    "annotation_offset",
+    "stationary"
+   ],
+   "restartRequired": [],
+   "fieldGroups": {
+    "resolution": [
+     "width",
+     "height",
+     "fps"
+    ],
+    "tracking": [
+     "min_initialized",
+     "max_disappeared"
+    ]
+   },
+   "docs": "/configuration/camera_specific"
+  },
+  "global": {
+   "restartRequired": [
+    "fps",
+    "width",
+    "height",
+    "min_initialized",
+    "max_disappeared"
+   ]
+  },
+  "camera": {
+   "restartRequired": [
+    "fps",
+    "width",
+    "height",
+    "min_initialized",
+    "max_disappeared"
+   ]
+  }
+ },
+ "record": {
+  "base": {
+   "fieldOrder": [
+    "enabled",
+    "expire_interval",
+    "continuous",
+    "motion",
+    "alerts",
+    "detections",
+    "preview",
+    "export"
+   ],
+   "hiddenFields": [
+    "enabled_in_config",
+    "sync_recordings"
+   ],
+   "advancedFields": [
+    "expire_interval",
+    "preview",
+    "export"
+   ],
+   "restartRequired": [],
+   "fieldGroups": {
+    "retention": [
+     "continuous",
+     "motion"
+    ],
+    "events": [
+     "alerts",
+     "detections"
+    ]
+   },
+   "docs": "/configuration/record"
+  },
+  "global": {
+   "restartRequired": []
+  },
+  "camera": {
+   "hiddenFields": [
+    "enabled_in_config",
+    "sync_recordings",
+    "export.max_concurrent"
+   ],
+   "restartRequired": []
+  }
+ },
+ "snapshots": {
+  "base": {
+   "fieldOrder": [
+    "enabled",
+    "bounding_box",
+    "crop",
+    "quality",
+    "timestamp",
+    "required_zones",
+    "retain"
+   ],
+   "hiddenFields": [
+    "enabled_in_config"
+   ],
+   "advancedFields": [
+    "height",
+    "quality"
+   ],
+   "restartRequired": [],
+   "fieldGroups": {
+    "display": [
+     "bounding_box",
+     "crop",
+     "quality",
+     "timestamp"
+    ]
+   },
+   "docs": "/configuration/snapshots"
+  },
+  "global": {
+   "hiddenFields": [
+    "enabled_in_config",
+    "required_zones"
+   ],
+   "restartRequired": []
+  },
+  "camera": {
+   "restartRequired": []
+  }
+ },
+ "motion": {
+  "base": {
+   "fieldOrder": [
+    "enabled",
+    "threshold",
+    "lightning_threshold",
+    "skip_motion_threshold",
+    "improve_contrast",
+    "contour_area",
+    "delta_alpha",
+    "frame_alpha",
+    "frame_height",
+    "mqtt_off_delay"
+   ],
+   "hiddenFields": [
+    "enabled_in_config",
+    "mask",
+    "raw_mask"
+   ],
+   "advancedFields": [
+    "lightning_threshold",
+    "skip_motion_threshold",
+    "delta_alpha",
+    "frame_alpha",
+    "frame_height",
+    "mqtt_off_delay"
+   ],
+   "restartRequired": [],
+   "fieldGroups": {
+    "sensitivity": [
+     "threshold",
+     "contour_area"
+    ],
+    "algorithm": [
+     "improve_contrast",
+     "delta_alpha",
+     "frame_alpha"
+    ]
+   },
+   "docs": "/configuration/motion_detection"
+  },
+  "global": {
+   "restartRequired": [
+    "frame_height"
+   ]
+  },
+  "camera": {
+   "restartRequired": [
+    "frame_height"
+   ]
+  }
+ },
+ "objects": {
+  "base": {
+   "fieldOrder": [
+    "track",
+    "alert",
+    "detect",
+    "filters"
+   ],
+   "hiddenFields": [
+    "enabled_in_config",
+    "mask",
+    "raw_mask",
+    "genai.enabled_in_config",
+    "filters.*.mask",
+    "filters.*.raw_mask",
+    "filters.mask",
+    "filters.raw_mask"
+   ],
+   "advancedFields": [
+    "genai"
+   ],
+   "restartRequired": [],
+   "fieldGroups": {
+    "tracking": [
+     "track",
+     "alert",
+     "detect"
+    ],
+    "filtering": [
+     "filters"
+    ]
+   },
+   "docs": "/configuration/object_filters"
+  },
+  "global": {
+   "hiddenFields": [
+    "enabled_in_config",
+    "mask",
+    "raw_mask",
+    "genai.enabled_in_config",
+    "filters.*.mask",
+    "filters.*.raw_mask",
+    "filters.mask",
+    "filters.raw_mask",
+    "genai.required_zones"
+   ],
+   "restartRequired": []
+  },
+  "camera": {
+   "restartRequired": []
+  }
+ },
+ "review": {
+  "base": {
+   "fieldOrder": [
+    "alerts",
+    "detections",
+    "genai",
+    "genai.enabled"
+   ],
+   "hiddenFields": [
+    "enabled_in_config",
+    "alerts.enabled_in_config",
+    "detections.enabled_in_config",
+    "genai.enabled_in_config"
+   ],
+   "advancedFields": [],
+   "restartRequired": [],
+   "fieldGroups": {},
+   "docs": "/configuration/review"
+  },
+  "global": {
+   "restartRequired": []
+  },
+  "camera": {
+   "restartRequired": []
+  }
+ },
+ "audio": {
+  "base": {
+   "fieldOrder": [
+    "enabled",
+    "listen",
+    "filters",
+    "min_volume",
+    "max_not_heard",
+    "num_threads"
+   ],
+   "hiddenFields": [
+    "enabled_in_config"
+   ],
+   "advancedFields": [
+    "min_volume",
+    "max_not_heard",
+    "num_threads"
+   ],
+   "restartRequired": [],
+   "fieldGroups": {
+    "detection": [
+     "listen",
+     "filters"
+    ],
+    "sensitivity": [
+     "min_volume",
+     "max_not_heard"
+    ]
+   },
+   "docs": "/configuration/audio_detectors"
+  },
+  "global": {
+   "restartRequired": [
+    "num_threads"
+   ]
+  },
+  "camera": {
+   "restartRequired": [
+    "num_threads"
+   ]
+  }
+ },
+ "live": {
+  "base": {
+   "fieldOrder": [
+    "streams",
+    "height",
+    "quality"
+   ],
+   "hiddenFields": [
+    "enabled_in_config"
+   ],
+   "advancedFields": [
+    "height",
+    "quality"
+   ],
+   "restartRequired": [],
+   "fieldGroups": {},
+   "docs": "/configuration/live"
+  },
+  "global": {
+   "hiddenFields": [
+    "streams"
+   ],
+   "restartRequired": [
+    "streams",
+    "height",
+    "quality"
+   ]
+  },
+  "camera": {
+   "restartRequired": [
+    "height",
+    "quality"
+   ]
+  }
+ },
+ "timestamp_style": {
+  "base": {
+   "fieldOrder": [
+    "position",
+    "format",
+    "thickness",
+    "color"
+   ],
+   "hiddenFields": [
+    "effect",
+    "enabled_in_config"
+   ],
+   "advancedFields": [],
+   "restartRequired": [],
+   "docs": "/configuration/advanced/reference"
+  },
+  "global": {
+   "restartRequired": []
+  },
+  "camera": {
+   "restartRequired": []
+  }
+ },
+ "notifications": {
+  "base": {
+   "fieldOrder": [
+    "enabled",
+    "email"
+   ],
+   "hiddenFields": [
+    "enabled_in_config"
+   ],
+   "advancedFields": [],
+   "restartRequired": [],
+   "fieldGroups": {},
+   "docs": "/configuration/notifications"
+  },
+  "global": {},
+  "camera": {
+   "hiddenFields": [
+    "enabled_in_config",
+    "email"
+   ]
+  }
+ },
+ "onvif": {
+  "base": {
+   "fieldOrder": [
+    "host",
+    "port",
+    "user",
+    "password",
+    "profile",
+    "tls_insecure",
+    "ignore_time_mismatch",
+    "autotracking"
+   ],
+   "hiddenFields": [
+    "autotracking.enabled_in_config",
+    "autotracking.movement_weights"
+   ],
+   "advancedFields": [
+    "tls_insecure",
+    "ignore_time_mismatch"
+   ],
+   "restartRequired": [
+    "autotracking.calibrate_on_startup"
+   ],
+   "docs": "/configuration/cameras#setting-up-camera-ptz-controls"
+  }
+ },
+ "ffmpeg": {
+  "base": {
+   "fieldOrder": [
+    "inputs",
+    "global_args",
+    "input_args",
+    "hwaccel_args",
+    "output_args",
+    "apple_compatibility",
+    "path",
+    "gpu"
+   ],
+   "hiddenFields": [
+    "retry_interval"
+   ],
+   "advancedFields": [
+    "path",
+    "global_args",
+    "gpu"
+   ],
+   "restartRequired": [],
+   "docs": "/configuration/ffmpeg_presets"
+  },
+  "global": {
+   "fieldOrder": [
+    "hwaccel_args",
+    "path",
+    "global_args",
+    "input_args",
+    "output_args",
+    "apple_compatibility",
+    "gpu"
+   ],
+   "advancedFields": [
+    "global_args",
+    "input_args",
+    "output_args",
+    "path",
+    "gpu"
+   ],
+   "restartRequired": []
+  },
+  "camera": {
+   "restartRequired": [],
+   "fieldGroups": {
+    "cameraFfmpeg": [
+     "input_args",
+     "hwaccel_args",
+     "output_args"
+    ]
+   }
+  }
+ },
+ "audio_transcription": {
+  "base": {
+   "fieldOrder": [
+    "enabled",
+    "language",
+    "device",
+    "model_size"
+   ],
+   "hiddenFields": [
+    "enabled_in_config",
+    "live_enabled"
+   ],
+   "advancedFields": [
+    "language",
+    "device",
+    "model_size"
+   ],
+   "restartRequired": [],
+   "docs": "/configuration/audio_detectors#audio-transcription"
+  },
+  "global": {
+   "fieldOrder": [
+    "enabled",
+    "language",
+    "device",
+    "model_size"
+   ],
+   "advancedFields": [
+    "language",
+    "device",
+    "model_size"
+   ],
+   "restartRequired": [
+    "enabled",
+    "language",
+    "device",
+    "model_size"
+   ]
+  }
+ },
+ "birdseye": {
+  "base": {
+   "fieldOrder": [
+    "enabled",
+    "mode",
+    "order"
+   ],
+   "hiddenFields": [
+    "order"
+   ],
+   "advancedFields": [],
+   "restartRequired": [],
+   "docs": "/configuration/birdseye"
+  },
+  "global": {
+   "fieldOrder": [
+    "enabled",
+    "restream",
+    "width",
+    "height",
+    "quality",
+    "mode",
+    "layout",
+    "inactivity_threshold",
+    "idle_heartbeat_fps"
+   ],
+   "advancedFields": [
+    "width",
+    "height",
+    "quality",
+    "inactivity_threshold"
+   ],
+   "restartRequired": [
+    "enabled",
+    "restream",
+    "width",
+    "height",
+    "quality",
+    "layout.scaling_factor",
+    "idle_heartbeat_fps"
+   ]
+  }
+ },
+ "face_recognition": {
+  "base": {
+   "fieldOrder": [
+    "enabled",
+    "min_area"
+   ],
+   "hiddenFields": [],
+   "advancedFields": [],
+   "restartRequired": [],
+   "docs": "/configuration/face_recognition"
+  },
+  "global": {
+   "fieldOrder": [
+    "enabled",
+    "model_size",
+    "unknown_score",
+    "detection_threshold",
+    "recognition_threshold",
+    "min_area",
+    "min_faces",
+    "save_attempts",
+    "blur_confidence_filter",
+    "device"
+   ],
+   "advancedFields": [
+    "unknown_score",
+    "detection_threshold",
+    "recognition_threshold",
+    "min_area",
+    "min_faces",
+    "save_attempts",
+    "blur_confidence_filter",
+    "device"
+   ],
+   "restartRequired": [
+    "enabled",
+    "model_size",
+    "device"
+   ]
+  }
+ },
+ "lpr": {
+  "base": {
+   "fieldOrder": [
+    "enabled",
+    "min_area",
+    "enhancement",
+    "expire_time"
+   ],
+   "hiddenFields": [
+    "expire_time"
+   ],
+   "advancedFields": [
+    "expire_time",
+    "enhancement"
+   ],
+   "restartRequired": [],
+   "docs": "/configuration/license_plate_recognition"
+  },
+  "global": {
+   "fieldOrder": [
+    "enabled",
+    "model_size",
+    "detection_threshold",
+    "min_area",
+    "recognition_threshold",
+    "min_plate_length",
+    "format",
+    "match_distance",
+    "known_plates",
+    "enhancement",
+    "debug_save_plates",
+    "device",
+    "replace_rules"
+   ],
+   "advancedFields": [
+    "detection_threshold",
+    "recognition_threshold",
+    "min_plate_length",
+    "format",
+    "match_distance",
+    "known_plates",
+    "enhancement",
+    "debug_save_plates",
+    "device",
+    "replace_rules"
+   ],
+   "restartRequired": [
+    "model_size",
+    "enhancement",
+    "device"
+   ]
+  }
+ },
+ "semantic_search": {
+  "base": {
+   "hiddenFields": [],
+   "advancedFields": [],
+   "restartRequired": [],
+   "docs": "/configuration/semantic_search"
+  },
+  "global": {
+   "fieldOrder": [
+    "enabled",
+    "reindex",
+    "model",
+    "model_size",
+    "device"
+   ],
+   "hiddenFields": [
+    "reindex"
+   ],
+   "advancedFields": [
+    "reindex",
+    "device"
+   ],
+   "restartRequired": [
+    "enabled",
+    "model",
+    "model_size",
+    "device"
+   ]
+  }
+ },
+ "mqtt": {
+  "base": {
+   "fieldOrder": [
+    "enabled",
+    "timestamp",
+    "bounding_box",
+    "crop",
+    "height",
+    "required_zones",
+    "quality"
+   ],
+   "hiddenFields": [],
+   "advancedFields": [
+    "height",
+    "quality"
+   ],
+   "restartRequired": [],
+   "docs": "/integrations/mqtt"
+  },
+  "global": {
+   "fieldOrder": [
+    "enabled",
+    "host",
+    "port",
+    "user",
+    "password",
+    "topic_prefix",
+    "client_id",
+    "stats_interval",
+    "qos",
+    "tls_ca_certs",
+    "tls_client_cert",
+    "tls_client_key",
+    "tls_insecure"
+   ],
+   "advancedFields": [
+    "stats_interval",
+    "qos",
+    "tls_ca_certs",
+    "tls_client_cert",
+    "tls_client_key",
+    "tls_insecure"
+   ],
+   "restartRequired": [
+    "enabled",
+    "host",
+    "port",
+    "user",
+    "password",
+    "topic_prefix",
+    "client_id",
+    "stats_interval",
+    "qos",
+    "tls_ca_certs",
+    "tls_client_cert",
+    "tls_client_key",
+    "tls_insecure"
+   ]
+  }
+ },
+ "ui": {
+  "base": {
+   "fieldOrder": [
+    "dashboard",
+    "order"
+   ],
+   "hiddenFields": [
+    "order"
+   ],
+   "advancedFields": [],
+   "restartRequired": [],
+   "docs": "/configuration/advanced/reference"
+  },
+  "global": {
+   "fieldOrder": [
+    "timezone",
+    "time_format",
+    "unit_system"
+   ],
+   "advancedFields": [],
+   "restartRequired": [
+    "unit_system"
+   ]
+  }
+ },
+ "database": {
+  "base": {
+   "fieldOrder": [
+    "path"
+   ],
+   "advancedFields": [],
+   "restartRequired": [
+    "path"
+   ],
+   "docs": "/configuration/advanced/system#database"
+  }
+ },
+ "auth": {
+  "base": {
+   "fieldOrder": [
+    "enabled",
+    "reset_admin_password",
+    "cookie_name",
+    "cookie_secure",
+    "session_length",
+    "refresh_time",
+    "native_oauth_url",
+    "failed_login_rate_limit",
+    "trusted_proxies",
+    "hash_iterations",
+    "roles"
+   ],
+   "hiddenFields": [
+    "admin_first_time_login",
+    "roles"
+   ],
+   "advancedFields": [
+    "cookie_name",
+    "cookie_secure",
+    "session_length",
+    "refresh_time",
+    "failed_login_rate_limit",
+    "trusted_proxies",
+    "hash_iterations",
+    "roles"
+   ],
+   "restartRequired": [
+    "enabled",
+    "reset_admin_password",
+    "failed_login_rate_limit"
+   ],
+   "docs": "/configuration/authentication"
+  }
+ },
+ "tls": {
+  "base": {
+   "fieldOrder": [
+    "enabled",
+    "cert",
+    "key"
+   ],
+   "advancedFields": [],
+   "restartRequired": [
+    "enabled"
+   ],
+   "docs": "/configuration/tls"
+  }
+ },
+ "networking": {
+  "base": {
+   "fieldOrder": [],
+   "advancedFields": [],
+   "restartRequired": [
+    "ipv6.enabled",
+    "listen.internal",
+    "listen.external"
+   ],
+   "docs": "/configuration/advanced/system#network-configuration"
+  }
+ },
+ "proxy": {
+  "base": {
+   "fieldOrder": [
+    "header_map",
+    "logout_url",
+    "auth_secret",
+    "default_role",
+    "separator"
+   ],
+   "advancedFields": [
+    "header_map",
+    "auth_secret",
+    "separator"
+   ],
+   "restartRequired": [],
+   "docs": "/configuration/authentication#proxy"
+  }
+ },
+ "logger": {
+  "base": {
+   "fieldOrder": [
+    "default",
+    "logs"
+   ],
+   "advancedFields": [
+    "logs"
+   ],
+   "restartRequired": [
+    "default",
+    "logs"
+   ],
+   "docs": "/configuration/advanced/system#frigate-logger"
+  }
+ },
+ "environment_vars": {
+  "base": {
+   "fieldOrder": [],
+   "advancedFields": [],
+   "docs": "/configuration/advanced/system#environment_vars"
+  }
+ },
+ "telemetry": {
+  "base": {
+   "fieldOrder": [
+    "network_interfaces",
+    "stats",
+    "version_check"
+   ],
+   "advancedFields": [],
+   "restartRequired": [
+    "version_check"
+   ],
+   "docs": "/configuration/advanced/reference"
+  }
+ },
+ "detectors": {
+  "base": {
+   "fieldOrder": [],
+   "hiddenFields": [
+    "*.model.labelmap",
+    "*.model.attributes_map",
+    "*.model",
+    "*.model_path"
+   ],
+   "advancedFields": [],
+   "docs": "/configuration/object_detectors"
+  }
+ },
+ "model": {
+  "base": {
+   "fieldOrder": [
+    "path",
+    "labelmap_path",
+    "width",
+    "height",
+    "input_pixel_format",
+    "input_tensor",
+    "input_dtype",
+    "model_type"
+   ],
+   "hiddenFields": [
+    "labelmap",
+    "attributes_map",
+    "colormap",
+    "all_attributes",
+    "non_logo_attributes",
+    "plus"
+   ],
+   "advancedFields": [
+    "input_pixel_format",
+    "input_tensor",
+    "input_dtype",
+    "model_type"
+   ],
+   "restartRequired": [
+    "path",
+    "labelmap_path",
+    "width",
+    "height",
+    "labelmap",
+    "attributes_map",
+    "input_tensor",
+    "input_pixel_format",
+    "input_dtype",
+    "model_type"
+   ],
+   "docs": "/configuration/object_detectors#model"
+  }
+ },
+ "genai": {
+  "base": {
+   "hiddenFields": [
+    "genai.enabled_in_config"
+   ],
+   "advancedFields": [
+    "*.base_url",
+    "*.provider_options",
+    "*.runtime_options"
+   ],
+   "restartRequired": [],
+   "docs": "/configuration/genai/genai_config"
+  }
+ },
+ "classification": {
+  "base": {
+   "hiddenFields": [
+    "custom"
+   ],
+   "advancedFields": [],
+   "restartRequired": [
+    "bird.enabled"
+   ],
+   "docs": "/configuration/custom_classification/object_classification"
+  }
+ }
+}
