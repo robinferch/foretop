@@ -46,7 +46,6 @@ jobs:
     timeout-minutes: 60
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.0.app
-      DESTINATION: platform=iOS Simulator,name=iPhone 17,OS=27.0
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
@@ -68,6 +67,13 @@ jobs:
         run: |
           brew install --quiet xcodegen
           xcodegen
+      - name: Start the simulator
+        run: |
+          device=$(xcrun simctl list devices available -j | jq -r '.devices["com.apple.CoreSimulator.SimRuntime.iOS-27-0"][] | select(.name == "iPhone 17") | .udid' | head -1)
+          test -n "$device"
+          echo "DEVICE=$device" >> "$GITHUB_ENV"
+          echo "DESTINATION=platform=iOS Simulator,id=$device" >> "$GITHUB_ENV"
+          xcrun simctl boot "$device"
       - uses: actions/cache@v6
         with:
           path: build/packages
@@ -78,13 +84,19 @@ jobs:
           -derivedDataPath build/test -clonedSourcePackagesDirPath build/packages
       - name: Check translations
         run: scripts/check-translations.sh build/test
+      # A simulator that is still starting is so slow that requests run into their time limit.
+      - name: Wait until the simulator is ready
+        run: |
+          xcrun simctl bootstatus "$DEVICE"
+          curl -sSf -m 5 -o /dev/null -w 'Demo server signs in after %{time_total} s\n' -H 'content-type: application/json' -d '{"user":"reviewer","password":"demo"}' http://127.0.0.1:15200/api/login
+          uptime
       - name: Unit tests
         env:
           TEST_RUNNER_DEMO_URL: http://127.0.0.1:15200
         run: >
           xcodebuild test-without-building -project Foretop.xcodeproj -scheme Foretop -destination "$DESTINATION"
           -derivedDataPath build/test -clonedSourcePackagesDirPath build/packages
-          -parallel-testing-enabled NO -only-testing:ForetopTests -resultBundlePath build/results/unit.xcresult
+          -parallel-testing-enabled NO -collect-test-diagnostics never -only-testing:ForetopTests -resultBundlePath build/results/unit.xcresult
       - name: Accessibility tests
         env:
           TEST_RUNNER_STORE_URL: http://127.0.0.1:15200
