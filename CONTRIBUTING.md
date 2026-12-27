@@ -61,4 +61,8 @@ Secrets and variables, set with `gh secret set <name>` and `gh variable set <nam
 | `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_PRIVATE_KEY` | TestFlight | A team key with the Admin role from [App Store Connect → Integrations](https://appstoreconnect.apple.com/access/integrations/api). `gh secret set ASC_PRIVATE_KEY < AuthKey_….p8` |
 | `PUSH_RELAY_URL` (variable) | TestFlight | The relay the app comes with |
 
-TestFlight also needs the app to exist in App Store Connect.
+TestFlight also needs the app to exist in App Store Connect, and these [identifiers](https://developer.apple.com/account/resources/identifiers/list), because an API key can't register app groups:
+
+- App group `group.de.robinferch.foretop`
+- App ID `de.robinferch.foretop` with Push Notifications and that app group
+- App ID `de.robinferch.foretop.notifications` with that app group
