@@ -1,0 +1,29 @@
+name: Demo footage
+description: Installs the demo server and prepares its video, from the cache if nothing changed
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 24
+        cache: npm
+        cache-dependency-path: demo/package-lock.json
+    - run: npm ci
+      shell: bash
+      working-directory: demo
+    - id: cache
+      uses: actions/cache@v6
+      with:
+        key: demo-media-${{ hashFiles('demo/build.sh', 'demo/index.mjs') }}
+        path: |
+          demo/public/media/*
+          !demo/public/media/objects
+          demo/data/live
+          demo/data/recordings.json
+    - if: steps.cache.outputs.cache-hit != 'true'
+      run: |
+        sudo apt-get update -q
+        sudo apt-get install -qy --no-install-recommends ffmpeg
+        ./build.sh
+      shell: bash
+      working-directory: demo

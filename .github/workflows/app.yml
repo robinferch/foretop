@@ -1,0 +1,78 @@
+name: App
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["*.md", "docs/**", "relay/**", "Marketing/**", "fastlane/**"]
+  pull_request:
+    paths-ignore: ["*.md", "docs/**", "relay/**", "Marketing/**", "fastlane/**"]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  demo:
+    name: Demo server
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/demo-media
+      - name: Test
+        working-directory: demo
+        run: |
+          npm start &
+          curl -sS --retry 20 --retry-delay 1 --retry-connrefused -o /dev/null http://127.0.0.1:15200/api/version
+          npm test
+
+  build:
+    name: Build and translations
+    # The Xcode the simulator tests use, see simulator.yml
+    runs-on: macos-26
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app
+    steps:
+      - uses: actions/checkout@v7
+      - name: Create the project
+        run: |
+          brew install --quiet xcodegen
+          xcodegen
+      - uses: actions/cache@v6
+        with:
+          path: build/packages
+          key: packages-${{ hashFiles('project.yml') }}
+      - name: Build the app and its tests
+        run: >
+          xcodebuild build-for-testing -quiet -project Foretop.xcodeproj -scheme Foretop -destination "generic/platform=iOS Simulator"
+          -derivedDataPath build/test -clonedSourcePackagesDirPath build/packages ARCHS=arm64
+      - name: Check translations
+        run: scripts/check-translations.sh build/test
+
+  release-build:
+    name: Release build
+    runs-on: xcode-27
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app
+    steps:
+      - uses: actions/checkout@v7
+      - name: Create the project
+        run: |
+          brew install --quiet xcodegen
+          xcodegen
+      - uses: actions/cache@v6
+        with:
+          path: build/packages
+          key: packages-${{ hashFiles('project.yml') }}
+      - name: Archive without a certificate
+        run: |
+          xcodebuild archive -quiet -project Foretop.xcodeproj -scheme Foretop -destination "generic/platform=iOS" \
+            -archivePath build/Foretop.xcarchive -derivedDataPath build/release -clonedSourcePackagesDirPath build/packages CODE_SIGNING_ALLOWED=NO
+          scripts/add-entitlements.sh build/Foretop.xcarchive FHX8ZJ5FGY de.robinferch.foretop

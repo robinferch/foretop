@@ -181,9 +181,9 @@ struct CameraScreen: View {
                     Text("Detection overlay").tag(ViewMode.debug)
                 }
                 .pickerStyle(.menu)
-                @Bindable var preferences = preferences
-                Toggle("Stream statistics", isOn: $preferences.showsStatistics)
-                Toggle("Keep playing in background", isOn: $preferences.playsInBackground)
+                @Bindable var options = preferences
+                Toggle("Stream statistics", isOn: $options.showsStatistics)
+                Toggle("Keep playing in background", isOn: $options.playsInBackground)
                 if session.config.notificationsConfigured, session.isAdmin { SnoozeMenu(camera: name) }
                 if session.isAdmin {
                     Divider()

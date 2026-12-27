@@ -1,0 +1,116 @@
+name: TestFlight
+
+# Only by hand: this sends a build to App Store Connect. It doesn't submit anything for review.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version, for example 1.0.0
+        required: true
+
+permissions:
+  contents: read
+
+concurrency: testflight
+
+env:
+  TEAM: FHX8ZJ5FGY
+  BUNDLE_ID: de.robinferch.foretop
+
+jobs:
+  app:
+    name: App
+    uses: ./.github/workflows/app.yml
+
+  simulator:
+    name: Simulator
+    uses: ./.github/workflows/simulator.yml
+
+  sign:
+    name: Sign
+    runs-on: xcode-27
+    timeout-minutes: 45
+    environment: testflight
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app
+      VERSION: ${{ inputs.version }}
+      RELAY: ${{ vars.PUSH_RELAY_URL }}
+      KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      KEY_FILE: ${{ github.workspace }}/../key.p8
+    steps:
+      - uses: actions/checkout@v7
+      - name: App Store Connect key
+        env:
+          PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] || { echo "::error::'$VERSION' isn't a version."; exit 1; }
+          [[ -n "$KEY_ID" && -n "$ISSUER_ID" && -n "$PRIVATE_KEY" ]] || { echo "::error::Set ASC_KEY_ID, ASC_ISSUER_ID and ASC_PRIVATE_KEY. See CONTRIBUTING.md."; exit 1; }
+          [[ -n "$RELAY" ]] || echo "::warning::PUSH_RELAY_URL isn't set, so this build comes without a relay for alerts."
+          umask 077
+          printf '%s\n' "$PRIVATE_KEY" > "$KEY_FILE"
+      - name: Look for the app in App Store Connect
+        run: node scripts/app-store-connect.mjs app "$BUNDLE_ID"
+      - name: Create the project
+        run: |
+          brew install --quiet xcodegen
+          xcodegen
+      # Without a certificate, so runs don't pile up development certificates. The export signs with Apple's cloud certificate.
+      - name: Archive
+        run: |
+          xcodebuild archive -quiet -project Foretop.xcodeproj -scheme Foretop -destination "generic/platform=iOS" \
+            -archivePath build/Foretop.xcarchive -derivedDataPath build/release CODE_SIGNING_ALLOWED=NO \
+            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" PUSH_RELAY_URL="$RELAY"
+          scripts/add-entitlements.sh build/Foretop.xcarchive "$TEAM" "$BUNDLE_ID"
+      - name: Sign
+        run: scripts/export.sh export build/signed
+      - name: Check the permissions in the signed app
+        run: |
+          unzip -q build/signed/*.ipa -d build/app
+          codesign -d --entitlements - --xml build/app/Payload/Foretop.app > build/entitlements.plist
+          codesign -d --entitlements - --xml build/app/Payload/Foretop.app/PlugIns/NotificationService.appex > build/extension.plist
+          plutil -p build/entitlements.plist
+          for file in build/entitlements.plist build/extension.plist; do
+            grep -q "$TEAM.$BUNDLE_ID<" "$file"
+            grep -q "group.$BUNDLE_ID<" "$file"
+          done
+          test "$(plutil -extract aps-environment raw build/entitlements.plist)" = production
+      - run: tar -cf build/archive.tar -C build Foretop.xcarchive
+      - uses: actions/upload-artifact@v7
+        with:
+          name: archive
+          path: build/archive.tar
+          retention-days: 1
+      - if: always()
+        run: rm -f "$KEY_FILE"
+
+  upload:
+    name: Upload
+    needs: [app, simulator, sign]
+    runs-on: xcode-27
+    timeout-minutes: 60
+    environment: testflight
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app
+      KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      KEY_FILE: ${{ github.workspace }}/../key.p8
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: archive
+          path: build
+      - name: Upload
+        env:
+          PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          umask 077
+          printf '%s\n' "$PRIVATE_KEY" > "$KEY_FILE"
+          umask 022
+          tar -xf build/archive.tar -C build
+          scripts/export.sh upload build/uploaded
+      - name: Wait until Apple has processed it
+        run: node scripts/app-store-connect.mjs build "$BUNDLE_ID" "$GITHUB_RUN_NUMBER"
+      - if: always()
+        run: rm -f "$KEY_FILE"

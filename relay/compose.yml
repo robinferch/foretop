@@ -1,6 +1,6 @@
 services:
   relay:
-    build: .
+    image: ghcr.io/robinferch/foretop-relay:latest
     restart: unless-stopped
     ports:
       - "127.0.0.1:8080:8080"   # put your reverse proxy with https in front

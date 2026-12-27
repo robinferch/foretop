@@ -2,6 +2,8 @@
 
 # Foretop
 
+[![App](https://github.com/robinferch/foretop/actions/workflows/app.yml/badge.svg?branch=main)](https://github.com/robinferch/foretop/actions/workflows/app.yml) [![Relay](https://github.com/robinferch/foretop/actions/workflows/relay.yml/badge.svg?branch=main)](https://github.com/robinferch/foretop/actions/workflows/relay.yml)
+
 A native iPhone and iPad app for [Frigate](https://frigate.video), the network video recorder you host yourself.
 
 <img src="docs/assets/en-ipad.webp" width="830" alt="Foretop on iPad with six live cameras">

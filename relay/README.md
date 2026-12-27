@@ -19,9 +19,11 @@ The key only works for apps from the same developer team. People who install For
 cp .env.example .env         # fill in the values
 cp ~/Downloads/AuthKey_*.p8 apns.p8
 chmod 644 apns.p8            # the container runs as its own user
-docker compose up -d --build
+docker compose up -d
 curl https://push.example.com/healthz
 ```
+
+`compose.yml` uses the ready-made image `ghcr.io/robinferch/foretop-relay` for Intel and ARM. `latest` is the newest state of `main`; releases have their number, such as `1.0.0`. To update: `docker compose pull && docker compose up -d`. To build it yourself: `docker build -t ghcr.io/robinferch/foretop-relay .`
 
 Then, in the app: More → Notifications. Enter the address and access key, and send a test.
 

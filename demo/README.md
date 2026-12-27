@@ -20,7 +20,7 @@ Everything can be changed and deleted. A change lasts as long as Vercel keeps th
 
 **Before each submission**
 
-1. `vercel deploy --prod` in this folder, if anything changed.
+1. If anything changed, deploy it: pushing to `main` does that and runs the checks, once `VERCEL_TOKEN` is set up as described in [CONTRIBUTING.md](../CONTRIBUTING.md#pipelines). By hand: `vercel deploy --prod` in this folder.
 2. Run the checks against it:
    ```sh
    set -a; . ./.env.demo; set +a
@@ -38,7 +38,7 @@ Everything can be changed and deleted. A change lasts as long as Vercel keeps th
 
 - Leave the demo on. Every update is reviewed again, and Apple may look at an app that is already in the store.
 - If a review is rejected because the server didn't answer, check the deployment in Vercel, run the checks again and reply in App Store Connect. A new build isn't needed.
-- Change the password after a release if you like. Then change it in App Store Connect too:
+- Change the password after a release if you like. Then change it in App Store Connect and in the GitHub secret `DEMO_PASSWORD` too:
   ```sh
   vercel env rm DEMO_PASSWORD production && vercel env add DEMO_PASSWORD production && vercel deploy --prod
   ```
