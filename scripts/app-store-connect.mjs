@@ -25,9 +25,9 @@ if (command === "build") {
   for (let left = 90; ; left--) {
     let build, upload
     try {
-      [build] = await get("builds", { "filter[app]": app.id, "filter[version]": number })
+      build = (await get("builds", { "filter[app]": app.id, "filter[version]": number }))[0]
       // A build Apple rejects at the door only shows up here.
-      [upload] = await get(`apps/${app.id}/buildUploads`, { "filter[cfBundleVersion]": number })
+      upload = (await get(`apps/${app.id}/buildUploads`, { "filter[cfBundleVersion]": number }))[0]
     } catch (error) { console.log(error.message) }
     const state = build?.attributes.processingState ?? `upload ${upload?.attributes.state?.state ?? "not listed yet"}`
     console.log(`Build ${number}: ${state}`)
