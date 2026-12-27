@@ -62,13 +62,13 @@ struct LiveDashboard: View {
         }
         ToolbarItem(placement: .topBarTrailing) {
             Menu("Dashboard Options", systemImage: "slider.horizontal.3") {
-                @Bindable var preferences = preferences
-                Picker("Live video", selection: $preferences.mode) {
+                @Bindable var options = preferences
+                Picker("Live video", selection: $options.mode) {
                     ForEach(StreamingMode.allCases) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.menu)
-                Toggle("Recent alerts", isOn: $preferences.showsAlerts)
-                Toggle("Stream statistics", isOn: $preferences.showsStatistics)
+                Toggle("Recent alerts", isOn: $options.showsAlerts)
+                Toggle("Stream statistics", isOn: $options.showsStatistics)
                 Divider()
                 Button("Arrange Cameras", systemImage: "arrow.up.arrow.down") { isArranging = true }
                 if session.isAdmin { Button("Camera Groups", systemImage: "square.grid.2x2") { isEditingGroups = true } }
