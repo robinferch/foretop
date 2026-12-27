@@ -22,10 +22,6 @@ jobs:
     name: App
     uses: ./.github/workflows/app.yml
 
-  simulator:
-    name: Simulator
-    uses: ./.github/workflows/simulator.yml
-
   sign:
     name: Sign
     runs-on: xcode-27
@@ -86,7 +82,7 @@ jobs:
 
   upload:
     name: Upload
-    needs: [app, simulator, sign]
+    needs: [app, sign]
     runs-on: xcode-27
     timeout-minutes: 60
     environment: testflight

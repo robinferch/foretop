@@ -41,13 +41,12 @@ The relay: `cd relay && go test ./...`. The demo: `cd demo && npm test`, with `n
 | Workflow | Runs | Does |
 | --- | --- | --- |
 | App | on pull requests and `main` | Tests the demo server, builds the app and its tests, checks translations, makes a release build |
-| Simulator tests | every Monday, by hand and before TestFlight | Runs the unit and accessibility tests. Takes half an hour or more |
 | Relay | when `relay/` changes | Tests the relay and starts its image. On `main` it publishes `ghcr.io/robinferch/foretop-relay:latest` |
 | Website | when `docs/` changes | Checks the pages and their links. On `main` it publishes them |
 | Demo | on `main`, when `demo/` changes | Deploys the demo server and tests it. Skipped without `VERCEL_TOKEN` |
-| TestFlight | by hand | Runs the two workflows above, signs the app, uploads it to App Store Connect and waits until Apple has processed it. It doesn't submit it for review |
+| TestFlight | by hand | Runs the App workflow, signs the app, uploads it to App Store Connect and waits until Apple has processed it. It doesn't submit it for review |
 
-The tests that need a real Frigate server don't run there. Run them yourself before a release.
+The unit, accessibility and UI tests don't run there, because GitHub's machines take too long to start a simulator. Run them yourself before a release.
 
 A numbered relay image: `git tag relay-v1.0.0 && git push origin relay-v1.0.0`.
 

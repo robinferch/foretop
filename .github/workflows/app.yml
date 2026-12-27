@@ -33,7 +33,7 @@ jobs:
 
   build:
     name: Build and translations
-    # The Xcode the simulator tests use, see simulator.yml
+    # An older Xcode than the release build, so the app keeps compiling with both
     runs-on: macos-26
     timeout-minutes: 30
     env:
