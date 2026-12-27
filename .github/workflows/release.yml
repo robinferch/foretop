@@ -13,25 +13,31 @@ permissions:
 
 concurrency: testflight
 
+env:
+  TEAM: FHX8ZJ5FGY
+  BUNDLE_ID: de.robinferch.foretop
+
 jobs:
-  test:
-    name: Test
+  app:
+    name: App
     uses: ./.github/workflows/app.yml
 
-  upload:
-    name: Upload
-    needs: test
+  simulator:
+    name: Simulator
+    uses: ./.github/workflows/simulator.yml
+
+  sign:
+    name: Sign
     runs-on: xcode-27
     timeout-minutes: 45
     environment: testflight
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.0.app
-      TEAM: FHX8ZJ5FGY
       VERSION: ${{ inputs.version }}
-      BUILD: ${{ github.run_number }}
       RELAY: ${{ vars.PUSH_RELAY_URL }}
       KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      KEY_FILE: ${{ github.workspace }}/../key.p8
     steps:
       - uses: actions/checkout@v7
       - name: App Store Connect key
@@ -42,7 +48,9 @@ jobs:
           [[ -n "$KEY_ID" && -n "$ISSUER_ID" && -n "$PRIVATE_KEY" ]] || { echo "::error::Set ASC_KEY_ID, ASC_ISSUER_ID and ASC_PRIVATE_KEY. See CONTRIBUTING.md."; exit 1; }
           [[ -n "$RELAY" ]] || echo "::warning::PUSH_RELAY_URL isn't set, so this build comes without a relay for alerts."
           umask 077
-          printf '%s\n' "$PRIVATE_KEY" > "$RUNNER_TEMP/key.p8"
+          printf '%s\n' "$PRIVATE_KEY" > "$KEY_FILE"
+      - name: Look for the app in App Store Connect
+        run: node scripts/app-store-connect.mjs app "$BUNDLE_ID"
       - name: Create the project
         run: |
           brew install --quiet xcodegen
@@ -52,28 +60,57 @@ jobs:
         run: |
           xcodebuild archive -quiet -project Foretop.xcodeproj -scheme Foretop -destination "generic/platform=iOS" \
             -archivePath build/Foretop.xcarchive -derivedDataPath build/release CODE_SIGNING_ALLOWED=NO \
-            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD" PUSH_RELAY_URL="$RELAY"
-          scripts/add-entitlements.sh build/Foretop.xcarchive "$TEAM" de.robinferch.foretop
+            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" PUSH_RELAY_URL="$RELAY"
+          scripts/add-entitlements.sh build/Foretop.xcarchive "$TEAM" "$BUNDLE_ID"
       - name: Sign
-        run: |
-          options() { plutil -create xml1 "$1"; plutil -insert method -string app-store-connect "$1"; plutil -insert destination -string "$2" "$1"; plutil -insert signingStyle -string automatic "$1"; plutil -insert teamID -string "$TEAM" "$1"; plutil -insert manageAppVersionAndBuildNumber -bool false "$1"; }
-          options build/export.plist export
-          options build/upload.plist upload
-          xcodebuild -exportArchive -archivePath build/Foretop.xcarchive -exportPath build/signed -exportOptionsPlist build/export.plist \
-            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/key.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID"
+        run: scripts/export.sh export build/signed
       - name: Check the permissions in the signed app
         run: |
           unzip -q build/signed/*.ipa -d build/app
           codesign -d --entitlements - --xml build/app/Payload/Foretop.app > build/entitlements.plist
           codesign -d --entitlements - --xml build/app/Payload/Foretop.app/PlugIns/NotificationService.appex > build/extension.plist
+          plutil -p build/entitlements.plist
           for file in build/entitlements.plist build/extension.plist; do
-            grep -q "$TEAM.de.robinferch.foretop" "$file"
-            grep -q "group.de.robinferch.foretop" "$file"
+            grep -q "$TEAM.$BUNDLE_ID<" "$file"
+            grep -q "group.$BUNDLE_ID<" "$file"
           done
           test "$(plutil -extract aps-environment raw build/entitlements.plist)" = production
-      - name: Upload
-        run: >
-          xcodebuild -exportArchive -archivePath build/Foretop.xcarchive -exportPath build/uploaded -exportOptionsPlist build/upload.plist
-          -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/key.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID"
+      - run: tar -cf build/archive.tar -C build Foretop.xcarchive
+      - uses: actions/upload-artifact@v7
+        with:
+          name: archive
+          path: build/archive.tar
+          retention-days: 1
       - if: always()
-        run: rm -f "$RUNNER_TEMP/key.p8"
+        run: rm -f "$KEY_FILE"
+
+  upload:
+    name: Upload
+    needs: [app, simulator, sign]
+    runs-on: xcode-27
+    timeout-minutes: 60
+    environment: testflight
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app
+      KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      KEY_FILE: ${{ github.workspace }}/../key.p8
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: archive
+          path: build
+      - name: Upload
+        env:
+          PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          umask 077
+          printf '%s\n' "$PRIVATE_KEY" > "$KEY_FILE"
+          umask 022
+          tar -xf build/archive.tar -C build
+          scripts/export.sh upload build/uploaded
+      - name: Wait until Apple has processed it
+        run: node scripts/app-store-connect.mjs build "$BUNDLE_ID" "$GITHUB_RUN_NUMBER"
+      - if: always()
+        run: rm -f "$KEY_FILE"
