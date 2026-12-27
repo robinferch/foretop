@@ -23,11 +23,16 @@ console.log(`Found ${app.attributes.name}`)
 
 if (command === "build") {
   for (let left = 90; ; left--) {
-    let build
-    try { [build] = await get("builds", { "filter[app]": app.id, "filter[version]": number }) } catch (error) { console.log(error.message) }
-    const state = build?.attributes.processingState ?? "not listed yet"
+    let build, upload
+    try {
+      [build] = await get("builds", { "filter[app]": app.id, "filter[version]": number })
+      // A build Apple rejects at the door only shows up here.
+      [upload] = await get(`apps/${app.id}/buildUploads`, { "filter[cfBundleVersion]": number })
+    } catch (error) { console.log(error.message) }
+    const state = build?.attributes.processingState ?? `upload ${upload?.attributes.state?.state ?? "not listed yet"}`
     console.log(`Build ${number}: ${state}`)
     if (state === "VALID") break
+    if (upload?.attributes.state?.state === "FAILED") stop(`Apple rejected build ${number}: ${upload.attributes.state.errors.map((error) => `${error.code} ${error.description}`).join(" ")}`)
     if (state === "FAILED" || state === "INVALID") stop(`Apple rejected build ${number} while processing it. The reason is in the email from App Store Connect.`)
     if (!left) stop(`Apple is still processing build ${number}. Look in App Store Connect.`)
     await new Promise((resolve) => setTimeout(resolve, 20000))

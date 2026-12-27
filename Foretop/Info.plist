@@ -49,6 +49,8 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Foretop doesn't use your camera. The part that carries your voice to a camera's speaker could, so iOS requires this text.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Foretop uses Face ID to keep your cameras private when App Lock is on.</string>
 	<key>NSLocalNetworkUsageDescription</key>
