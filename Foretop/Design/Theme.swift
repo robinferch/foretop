@@ -33,11 +33,6 @@ extension Severity {
     }
 }
 
-extension Font {
-    /// Wide lettering, like a name painted on a hull. Used for camera names and clock times.
-    static func hull(_ style: TextStyle, weight: Weight = .semibold) -> Font { .system(style, weight: weight).width(.expanded) }
-}
-
 /// The app's mark: a lookout above a masthead platform, which doubles as a camera on its mount.
 struct BrandMark: View {
     var body: some View {

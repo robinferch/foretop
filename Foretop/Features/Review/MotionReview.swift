@@ -69,7 +69,7 @@ struct MotionReview: View {
                 .labelStyle(.iconOnly).font(.title3).frame(width: 48, height: 48)
                 .buttonStyle(.plain).glassEffect(.regular.interactive(), in: .circle)
             VStack(alignment: .leading) {
-                Text(Date(time).clock).font(.hull(.headline)).monospacedDigit()
+                Text(Date(time).clock).font(.headline.weight(.semibold)).monospacedDigit()
                 Text(Date(time).dayTitle).font(.caption).foregroundStyle(.secondary)
             }
             Spacer()

@@ -28,6 +28,7 @@ struct TileLayout: Codable, Hashable, Identifiable {
     var streams: [String: String] { didSet { encode(streams, "live.streams") } }
     var layouts: [String: [TileLayout]] { didSet { encode(layouts, "live.layouts") } }
     var showsAlerts: Bool { didSet { store(showsAlerts, "live.alerts") } }
+    var showsBirdseye: Bool { didSet { store(showsBirdseye, "live.birdseye") } }
     var showsStatistics: Bool { didSet { store(showsStatistics, "live.statistics") } }
     var playsInBackground: Bool { didSet { store(playsInBackground, "live.background") } }
 
@@ -41,6 +42,7 @@ struct TileLayout: Codable, Hashable, Identifiable {
         streams = decode("live.streams", [:])
         layouts = decode("live.layouts", [:])
         showsAlerts = defaults.object(forKey: "live.alerts") as? Bool ?? true
+        showsBirdseye = defaults.object(forKey: "live.birdseye") as? Bool ?? true
         showsStatistics = defaults.bool(forKey: "live.statistics")
         playsInBackground = defaults.bool(forKey: "live.background")
     }

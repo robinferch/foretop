@@ -72,7 +72,7 @@ struct CameraTile: View {
     private var caption: some View {
         HStack(spacing: 8) {
             Circle().fill(stream?.phase == .playing ? Color.starboard : .white.opacity(0.4)).frame(width: 7, height: 7)
-            Text(camera.title).font(.hull(.subheadline)).lineLimit(1)
+            Text(camera.title).font(.subheadline.weight(.semibold)).lineLimit(1)
             Spacer(minLength: 4)
             HStack(spacing: 6) {
                 ForEach(Array(Set(state.objects.map { $0.subLabel == nil ? $0.label : $0.label })).sorted().prefix(4), id: \.self) { Image(systemName: LabelSymbol.name(for: $0)) }
@@ -158,7 +158,7 @@ struct BirdseyeTile: View {
             }
             .overlay(alignment: .bottomLeading) {
                 Label("Birdseye", systemImage: "square.grid.3x3.fill")
-                    .font(.hull(.subheadline)).foregroundStyle(.white).padding(12)
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(.white).padding(12)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(.linearGradient(colors: [.clear, .black.opacity(0.65)], startPoint: .top, endPoint: .bottom))
             }

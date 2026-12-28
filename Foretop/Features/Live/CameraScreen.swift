@@ -4,7 +4,6 @@ struct CameraScreen: View {
     let name: String
     @Environment(AppModel.self) private var model
     @Environment(ServerSession.self) private var session
-    @Environment(\.verticalSizeClass) private var heightClass
     @Environment(\.scenePhase) private var phase
     @State private var stream: LiveStream?
     @State private var talk: TalkSession?
@@ -13,7 +12,7 @@ struct CameraScreen: View {
     @State private var ptz: PTZInfo?
     @State private var tapToCenter = false
     @State private var recordingEvent: String?
-    @State private var isFullscreen = false
+    @State private var isMoving = false
     @State private var shared: SharedFile?
     @State private var recent: [ReviewItem] = []
     private let preferences = LivePreferences.shared
@@ -22,16 +21,13 @@ struct CameraScreen: View {
 
     private var camera: CameraConfig? { session.config.camera(name) }
     private var state: CameraState { session.socket.camera(name) }
-    private var isImmersive: Bool { isFullscreen || heightClass == .compact }
 
     var body: some View {
         if let camera {
             content(camera)
                 .navigationTitle(camera.title)
                 .navigationBarTitleDisplayMode(.inline)
-                .toolbar(isImmersive ? .hidden : .automatic, for: .navigationBar, .tabBar)
-                .statusBarHidden(isImmersive)
-                .persistentSystemOverlays(isImmersive ? .hidden : .automatic)
+                .toolbar { toolbar(camera) }
                 .sheet(item: $shared) { ShareSheet(items: [$0.url]) }
                 .task { await prepare(camera) }
                 .task(id: session.socket.reviewRevision) { await loadRecent() }
@@ -46,117 +42,85 @@ struct CameraScreen: View {
         }
     }
 
-    @ViewBuilder private func content(_ camera: CameraConfig) -> some View {
-        if isImmersive {
-            ZStack {
-                Color.black.ignoresSafeArea()
-                video(camera)
-                VStack {
-                    HStack {
-                        if isFullscreen { GlassCircleButton(title: String(localized: "Exit Full Screen"), symbol: "arrow.down.right.and.arrow.up.left") { isFullscreen = false } }
-                        Spacer()
-                    }
-                    Spacer()
-                    HStack(alignment: .bottom) {
-                        if let ptz, ptz.isAvailable, session.isAdmin { PTZPad(camera: name, info: ptz) }
-                        Spacer()
-                        controls(camera)
-                    }
-                }
-                .padding()
+    private func content(_ camera: CameraConfig) -> some View {
+        let movable = session.isAdmin ? ptz.flatMap { $0.isAvailable ? $0 : nil } : nil
+        return VideoStage(title: camera.title, aspect: stream?.aspect ?? camera.aspect, canZoom: !tapToCenter, keepsControls: tapToCenter || isMoving) {
+            picture(camera)
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel("Live video from \(camera.title)")
+        } overlay: {
+            if tapToCenter { CenterOnTapLayer { session.socket.send("\(name)/ptz", .string($0)) } }
+        } badges: {
+            if recordingEvent != nil {
+                Label("Recording", systemImage: "record.circle.fill").font(.footnote.weight(.semibold)).foregroundStyle(.white)
+                    .padding(.horizontal, 10).padding(.vertical, 6).background(Color.port, in: .capsule)
             }
-        } else {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    video(camera)
-                        .aspectRatio(stream?.aspect ?? camera.aspect, contentMode: .fit)
-                        .background(.black, ignoresSafeAreaEdges: .vertical)
-                    controls(camera).frame(maxWidth: .infinity).padding(.horizontal)
-                    if mode == .debug { DebugPanel(options: $debug, state: state).padding(.horizontal) }
-                    if let ptz, ptz.isAvailable, session.isAdmin { ptzSection(ptz) }
-                    if !state.transcription.isEmpty, state.toggles[.transcription] == true {
-                        Label(state.transcription, systemImage: "captions.bubble").padding(.horizontal)
-                    }
-                    recentSection
-                    CameraSettingsPanel(camera: camera).padding(.horizontal)
-                }
-                .padding(.bottom, 32)
+            if preferences.showsStatistics, let stream, mode == .live { StatisticsBadge(statistics: stream.statistics) }
+        } controls: {
+            controls(camera)
+        } pad: {
+            if let movable { PTZPad(camera: name, info: movable) { isMoving = $0 } }
+        } details: {
+            if mode == .debug { DebugPanel(options: $debug, state: state).padding(.horizontal) }
+            if let movable { ptzSection(movable) }
+            if !state.transcription.isEmpty, state.toggles[.transcription] == true {
+                Label(state.transcription, systemImage: "captions.bubble").padding(.horizontal)
             }
-            .toolbar { toolbar(camera) }
+            recentSection
+            CameraSettingsPanel(camera: camera).padding(.horizontal)
         }
     }
 
     // MARK: Video
 
-    private func video(_ camera: CameraConfig) -> some View {
-        ZoomableView(isEnabled: !tapToCenter) {
-            ZStack {
-                if !state.isEnabled {
-                    VideoMessage(symbol: "power", text: String(localized: "This camera is off"))
-                } else if let talk {
-                    TalkVideoView(session: talk)
-                    if case .failed(let text) = talk.phase { VideoMessage(symbol: "phone.down", text: text) } else if talk.phase == .connecting { ProgressView().tint(.white) }
-                } else if mode == .debug {
-                    StillsView(camera: name, query: debug.query, interval: 0.2)
-                } else if mode == .lowBandwidth {
-                    StillsView(camera: name, interval: 1, height: 480)
-                } else if let stream {
-                    if stream.phase != .playing { TileStill(camera: name, interval: 30).opacity(0.5) }
-                    LiveVideoView(stream: stream)
-                    switch stream.phase {
-                    case .connecting: ProgressView().tint(.white).controlSize(.large)
-                    case .failed(let text):
-                        VStack {
-                            VideoMessage(symbol: "video.slash", text: text)
-                            Button("Use Pictures Instead") { select(.lowBandwidth, camera) }.buttonStyle(.glass)
-                        }
-                    default: EmptyView()
+    private func picture(_ camera: CameraConfig) -> some View {
+        ZStack {
+            if !state.isEnabled {
+                VideoMessage(symbol: "power", text: String(localized: "This camera is off"))
+            } else if let talk {
+                TalkVideoView(session: talk)
+                if case .failed(let text) = talk.phase { VideoMessage(symbol: "phone.down", text: text) } else if talk.phase == .connecting { ProgressView().tint(.white) }
+            } else if mode == .debug {
+                StillsView(camera: name, query: debug.query, interval: 0.2)
+            } else if mode == .lowBandwidth {
+                StillsView(camera: name, interval: 1, height: 480)
+            } else if let stream {
+                if stream.phase != .playing { TileStill(camera: name, interval: 30).opacity(0.5) }
+                LiveVideoView(stream: stream)
+                switch stream.phase {
+                case .connecting: ProgressView().tint(.white).controlSize(.large)
+                case .failed(let text):
+                    VStack {
+                        VideoMessage(symbol: "video.slash", text: text)
+                        Button("Use Pictures Instead") { select(.lowBandwidth, camera) }.buttonStyle(.glass)
                     }
+                default: EmptyView()
                 }
             }
         }
-        .overlay {
-            if tapToCenter { CenterOnTapLayer { session.socket.send("\(name)/ptz", .string($0)) } }
-        }
-        .overlay(alignment: .topTrailing) {
-            if preferences.showsStatistics, let stream, mode == .live { StatisticsBadge(statistics: stream.statistics).padding(10) }
-        }
-        .overlay(alignment: .topLeading) {
-            if recordingEvent != nil {
-                Label("Recording", systemImage: "record.circle.fill").font(.footnote.weight(.semibold)).foregroundStyle(.white)
-                    .padding(.horizontal, 10).padding(.vertical, 6).background(Color.port, in: .capsule).padding(10)
-            }
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel("Live video from \(camera.title)")
     }
 
     // MARK: Controls
 
-    private func controls(_ camera: CameraConfig) -> some View {
-        GlassEffectContainer(spacing: 12) {
-            HStack(spacing: 12) {
-                if stream?.hasAudio == true, mode == .live, talk == nil {
-                    let isMuted = stream?.isMuted ?? true
-                    GlassCircleButton(title: isMuted ? String(localized: "Turn Sound On") : String(localized: "Turn Sound Off"), symbol: isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill", isOn: !isMuted) {
-                        stream?.isMuted.toggle()
-                        PlaybackActivity.isActive = preferences.playsInBackground && stream?.isMuted == false
-                    }
-                }
-                if session.config.go2rtcStreams.contains(streamName(camera)) {
-                    GlassCircleButton(title: talk == nil ? String(localized: "Talk") : String(localized: "Stop Talking"), symbol: talk == nil ? "mic.fill" : "mic.slash.fill", isOn: talk != nil) { Task { await toggleTalk(camera) } }
-                }
-                GlassCircleButton(title: String(localized: "Take Snapshot"), symbol: "camera.fill") { Task { await snapshot() } }
-                if session.isAdmin, camera.recordsInConfig {
-                    GlassCircleButton(title: recordingEvent == nil ? String(localized: "Record Now") : String(localized: "Stop Recording"), symbol: recordingEvent == nil ? "record.circle" : "stop.fill", isOn: recordingEvent != nil, tint: .port) { Task { await toggleRecording() } }
-                }
-                if stream?.canUsePictureInPicture == true, mode == .live, talk == nil {
-                    GlassCircleButton(title: String(localized: "Picture in Picture"), symbol: "pip.enter") {
-                        PlaybackActivity.isActive = true
-                        stream?.togglePictureInPicture()
-                    }
-                }
-                if !isImmersive { GlassCircleButton(title: String(localized: "Full Screen"), symbol: "arrow.up.left.and.arrow.down.right") { isFullscreen = true } }
+    @ViewBuilder private func controls(_ camera: CameraConfig) -> some View {
+        if stream?.hasAudio == true, mode == .live, talk == nil {
+            let isMuted = stream?.isMuted ?? true
+            GlassCircleButton(title: isMuted ? String(localized: "Turn Sound On") : String(localized: "Turn Sound Off"), symbol: isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill", isOn: !isMuted) {
+                stream?.isMuted.toggle()
+                PlaybackActivity.isActive = preferences.playsInBackground && stream?.isMuted == false
+            }
+        }
+        if session.config.go2rtcStreams.contains(streamName(camera)) {
+            GlassCircleButton(title: talk == nil ? String(localized: "Talk") : String(localized: "Stop Talking"), symbol: talk == nil ? "mic.fill" : "mic.slash.fill", isOn: talk != nil) { Task { await toggleTalk(camera) } }
+        }
+        GlassCircleButton(title: String(localized: "Take Snapshot"), symbol: "camera.fill") { Task { await snapshot() } }
+        if session.isAdmin, camera.recordsInConfig {
+            GlassCircleButton(title: recordingEvent == nil ? String(localized: "Record Now") : String(localized: "Stop Recording"), symbol: recordingEvent == nil ? "record.circle" : "stop.fill", isOn: recordingEvent != nil, tint: .port) { Task { await toggleRecording() } }
+        }
+        if stream?.canUsePictureInPicture == true, mode == .live, talk == nil {
+            GlassCircleButton(title: String(localized: "Picture in Picture"), symbol: "pip.enter") {
+                PlaybackActivity.isActive = true
+                stream?.togglePictureInPicture()
             }
         }
     }
@@ -342,6 +306,8 @@ struct GlassCircleButton: View {
 /// Pinch to zoom, drag to pan, double tap to toggle.
 struct ZoomableView<Content: View>: View {
     var isEnabled = true
+    var onTap: (() -> Void)?
+    var onPullDown: (() -> Void)?
     @ViewBuilder let content: Content
     @State private var scale = 1.0
     @State private var offset = CGSize.zero
@@ -357,8 +323,7 @@ struct ZoomableView<Content: View>: View {
                 .offset(clamp(CGSize(width: offset.width + drag.width, height: offset.height + drag.height), current, proxy.size))
                 .contentShape(.rect)
                 .gesture(magnify(proxy.size), including: isEnabled ? .all : .subviews)
-                // Only claim drags while zoomed in, so the page still scrolls.
-                .gesture(pan(proxy.size), including: isEnabled && scale > 1 ? .all : .subviews)
+                .gesture(pan(proxy.size), including: isEnabled && (scale > 1 || onPullDown != nil) ? .all : .subviews)
                 .onTapGesture(count: 2) {
                     guard isEnabled else { return }
                     withAnimation(.snappy) {
@@ -366,6 +331,7 @@ struct ZoomableView<Content: View>: View {
                         offset = .zero
                     }
                 }
+                .onTapGesture { onTap?() }
         }
         .clipped()
         .accessibilityZoomAction { action in
@@ -385,6 +351,7 @@ struct ZoomableView<Content: View>: View {
     private func pan(_ size: CGSize) -> some Gesture {
         DragGesture().updating($drag) { value, state, _ in state = value.translation }
             .onEnded { value in
+                if scale == 1, value.translation.height > max(80, abs(value.translation.width)) { onPullDown?() }
                 offset = clamp(CGSize(width: offset.width + value.translation.width, height: offset.height + value.translation.height), scale, size)
             }
     }
@@ -431,6 +398,7 @@ struct CenterOnTapLayer: View {
 struct PTZPad: View {
     let camera: String
     let info: PTZInfo
+    var onHold: (Bool) -> Void = { _ in }
     @Environment(ServerSession.self) private var session
 
     private func send(_ command: String) { session.socket.send("\(camera)/ptz", .string(command)) }
@@ -476,7 +444,7 @@ struct PTZPad: View {
     }
 
     private func hold(_ title: String, _ symbol: String, _ command: String) -> some View {
-        HoldButton(symbol: symbol) { send(command) } release: { send("STOP") }.accessibilityLabel(title)
+        HoldButton(symbol: symbol) { onHold(true); send(command) } release: { onHold(false); send("STOP") }.accessibilityLabel(title)
     }
 }
 
@@ -495,6 +463,7 @@ private struct HoldButton: View {
             .glassEffect(isPressed ? .regular.tint(.starboard).interactive() : .regular.interactive(), in: .circle)
             .gesture(DragGesture(minimumDistance: 0).updating($isPressed) { _, state, _ in state = true })
             .onChange(of: isPressed) { _, pressed in pressed ? press() : release() }
+            .onDisappear { if isPressed { release() } }
             .sensoryFeedback(.impact(weight: .light), trigger: isPressed) { _, new in new }
             .accessibilityAddTraits(.isButton)
             .accessibilityAction {
@@ -594,17 +563,17 @@ struct BirdseyeScreen: View {
     @State private var stream: LiveStream?
 
     var body: some View {
-        ZoomableView {
+        VideoStage(title: "Birdseye", aspect: stream?.aspect ?? session.config.birdseyeAspect) {
             if let stream {
                 ZStack {
                     LiveVideoView(stream: stream)
                     if stream.phase == .connecting { ProgressView().tint(.white) }
                     if case .failed(let text) = stream.phase { VideoMessage(symbol: "video.slash", text: text) }
                 }
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel("Birdseye, all cameras in one view")
             }
         }
-        .background(.black, ignoresSafeAreaEdges: .vertical)
-        .ignoresSafeArea(edges: .bottom)
         .navigationTitle("Birdseye")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {

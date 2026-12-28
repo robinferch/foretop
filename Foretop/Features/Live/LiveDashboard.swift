@@ -17,8 +17,9 @@ struct LiveDashboard: View {
         return session.cameras.filter { $0.onDashboard && $0.isEnabled }
     }
 
+    private var hasBirdseye: Bool { session.config.birdseyeEnabled && (session.role == "admin" || session.role == "viewer") }
     private var showsBirdseye: Bool {
-        guard session.config.birdseyeEnabled, session.role == "admin" || session.role == "viewer" else { return false }
+        guard hasBirdseye, preferences.showsBirdseye else { return false }
         return session.config.groups.first { $0.name == group }?.cameras.contains("birdseye") ?? true
     }
 
@@ -68,6 +69,7 @@ struct LiveDashboard: View {
                 }
                 .pickerStyle(.menu)
                 Toggle("Recent alerts", isOn: $options.showsAlerts)
+                if hasBirdseye { Toggle("Birdseye", isOn: $options.showsBirdseye) }
                 Toggle("Stream statistics", isOn: $options.showsStatistics)
                 Divider()
                 Button("Arrange Cameras", systemImage: "arrow.up.arrow.down") { isArranging = true }

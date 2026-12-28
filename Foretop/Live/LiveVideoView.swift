@@ -28,7 +28,8 @@ struct LiveVideoView: UIViewRepresentable {
             super.layoutSubviews()
             CATransaction.begin()
             CATransaction.setDisableActions(true)
-            hosted?.frame = bounds
+            // Another view may have taken the layer over since.
+            if let hosted, hosted.superlayer === layer { hosted.frame = bounds }
             CATransaction.commit()
         }
     }

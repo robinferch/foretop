@@ -99,7 +99,7 @@ struct RecordingScreen: View {
     private var transport: some View {
         VStack(spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
-                Text(Date(time).clock).font(.hull(.title2)).monospacedDigit().contentTransition(.numericText()).accessibilityIdentifier("clock")
+                Text(Date(time).clock).font(.title2.weight(.semibold)).monospacedDigit().contentTransition(.numericText()).accessibilityIdentifier("clock")
                 Spacer()
                 Button { picksDay = true } label: { Label(Date(time).dayTitle, systemImage: "calendar").font(.subheadline.weight(.medium)) }
                     .accessibilityIdentifier("choose-day")

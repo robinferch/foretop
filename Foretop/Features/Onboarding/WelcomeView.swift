@@ -8,7 +8,7 @@ struct WelcomeView: View {
             Spacer()
             BrandMark().frame(width: 88, height: 88)
             Text("Foretop")
-                .font(.system(.largeTitle, weight: .bold).width(.expanded))
+                .font(.largeTitle.bold())
                 .padding(.top, 24)
             Text("Watch your Frigate cameras, review what happened and manage your server from your iPhone or iPad.")
                 .font(.title3)

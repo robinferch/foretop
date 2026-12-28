@@ -186,6 +186,7 @@ struct AppSettingsScreen: View {
             Section {
                 Picker("Play on dashboard", selection: $preferences.mode) { ForEach(StreamingMode.allCases) { Text($0.title).tag($0) } }
                 Toggle("Show recent alerts", isOn: $preferences.showsAlerts)
+                Toggle("Show Birdseye", isOn: $preferences.showsBirdseye)
                 Toggle("Keep playing in background", isOn: $preferences.playsInBackground)
                 Toggle("Show stream statistics", isOn: $preferences.showsStatistics)
             } header: { Text("Live video") } footer: { Text("Turn dashboard video off to save data and battery. Cameras then show pictures that refresh.") }
@@ -205,7 +206,7 @@ struct AboutScreen: View {
             Section {
                 VStack(spacing: 12) {
                     BrandMark().frame(width: 72, height: 72)
-                    Text("Foretop").font(.hull(.title))
+                    Text("Foretop").font(.title.weight(.semibold))
                     Text("Version \(version)").foregroundStyle(.secondary)
                 }
                 .frame(maxWidth: .infinity)

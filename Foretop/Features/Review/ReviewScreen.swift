@@ -102,7 +102,7 @@ struct ReviewScreen: View {
                     Section {
                         ForEach(hour.items) { item in cell(item) }
                     } header: {
-                        Text(hour.title).font(.hull(.subheadline)).foregroundStyle(.secondary).padding(.top, 14)
+                        Text(hour.title).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary).padding(.top, 14)
                     }
                 }
             }

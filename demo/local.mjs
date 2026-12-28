@@ -9,7 +9,8 @@ const types = { ".mp4": "video/mp4", ".jpg": "image/jpeg", ".webp": "image/webp"
 const server = http.createServer((request, response) => {
   const url = new URL(request.url, "http://local")
   if (url.pathname === "/stage") {
-    // /stage?path=0&garden=-60 lets the courier arrive now and the cat a minute ago.
+    // /stage?path=0&garden=-60 lets the courier arrive now and the cat a minute ago. "clear" forgets earlier ones.
+    if (url.searchParams.has("clear")) staged.length = 0
     for (const [camera, offset] of url.searchParams) if (cameras.includes(camera)) staged.push({ camera, start: Math.floor(Date.now() / 1000) + +offset })
     return response.end(JSON.stringify(staged.map(({ camera, start }) => `${start.toFixed(6)}-${camera}`)))
   }

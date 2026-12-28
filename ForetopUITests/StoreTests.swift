@@ -46,7 +46,7 @@ import XCTest
     }
 
     func testPictures() async throws {
-        try await stage("path=-1500&door=-1483&gate=-1420&garden=-300")
+        try await stage("clear&path=-1500&door=-1483&gate=-1420&garden=-300")
         launch()
         await pause(7)
         try await stage("path=0&garden=1")
@@ -57,6 +57,16 @@ import XCTest
         launch(["OPEN_LINK": "/#path"])
         await pause(5)
         shot("camera")
+
+        try await stage("path=0")
+        launch(["OPEN_LINK": "/#path"])
+        let full = app.buttons[isGerman ? "Vollbild" : "Full Screen"]
+        XCTAssertTrue(full.waitForExistence(timeout: 10))
+        await pause(2)
+        full.tap()
+        await pause(2.5)
+        shot("full")
+        XCUIDevice.shared.orientation = isPad ? .landscapeLeft : .portrait
 
         launch(["OPEN_LINK": "/review"])
         await pause(6)
@@ -113,7 +123,7 @@ import XCTest
 
     /// The tour in the videos. A screen recording runs meanwhile; the marks in the log say where to cut.
     func testTour() async throws {
-        let visits = try await stage("path=-1500&door=-1483&gate=-1420&garden=-300")
+        let visits = try await stage("clear&path=-1500&door=-1483&gate=-1420&garden=-300")
         launch()
         await pause(6)
         try await stage("path=0&garden=1")
