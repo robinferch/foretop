@@ -53,15 +53,17 @@ import XCTest
         await pause(6)
         shot("live")
 
-        try await stage("path=0")
         launch(["OPEN_LINK": "/#path"])
+        let full = app.buttons[isGerman ? "Vollbild" : "Full Screen"]
+        XCTAssertTrue(full.waitForExistence(timeout: 15))
+        await pause(3)
+        try await stage("path=0")
         await pause(5)
         shot("camera")
 
+        // The next courier comes once this one has left.
+        await pause(8)
         try await stage("path=0")
-        launch(["OPEN_LINK": "/#path"])
-        let full = app.buttons[isGerman ? "Vollbild" : "Full Screen"]
-        XCTAssertTrue(full.waitForExistence(timeout: 10))
         await pause(2)
         full.tap()
         await pause(2.5)
@@ -157,7 +159,7 @@ import XCTest
         launch(["OPEN_LINK": "/explore"])
         await pause(4)
         let field = app.searchFields.firstMatch
-        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        XCTAssertTrue(field.waitForExistence(timeout: 20))
         mark("search")
         field.tap()
         field.typeText(isGerman ? "Kurier mit Paket\n" : "courier with a parcel\n")

@@ -14,7 +14,7 @@ Foretop is an independent project. It isn't made by or affiliated with Frigate, 
 
 ## What it does
 
-- **Live:** all cameras or a camera group, Birdseye, zoom, sound, Picture in Picture, pan/tilt/zoom, two-way audio
+- **Live:** all cameras or a camera group, Birdseye, full screen, zoom, sound, Picture in Picture, pan/tilt/zoom, two-way audio
 - **Review:** alerts, detections and motion, with a timeline you drag to run through a day
 - **Explore:** tracked objects with picture, clip and path, search by description or similarity
 - **Exports:** clips, time-lapses and cases

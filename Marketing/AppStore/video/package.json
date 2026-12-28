@@ -1,0 +1,15 @@
+{
+  "name": "foretop-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.jsx"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.552",
+    "@remotion/media": "4.0.552",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.552"
+  }
+}

@@ -21,3 +21,4 @@ demo/data/live/
 # Screen recordings for the App Store videos, see Marketing/AppStore/README.md
 Marketing/AppStore/footage/
 Marketing/AppStore/export/**/*.mp4
+Marketing/AppStore/video/public/

@@ -21,6 +21,10 @@ struct ExploreScreen: View {
 
     private var isBrowsing: Bool { submitted.isEmpty && !filter.isActive && filter.sort == .newest }
     private var isSemantic: Bool { !submitted.isEmpty && session.config.semanticSearch }
+    /// On iPhone, iOS 26 turns the tab bar into the search field. iOS 27 doesn't, and would hide the field above the title.
+    private var placement: SearchFieldPlacement {
+        if #available(iOS 27, *), UIDevice.current.userInterfaceIdiom == .phone { .navigationBarDrawer(displayMode: .always) } else { .automatic }
+    }
     private var rows: [(label: String, items: [TrackedObject])] {
         let groups = Dictionary(grouping: overview.value ?? []) { $0.label }
         return groups.map { ($0.key, $0.value.sorted { $0.start_time > $1.start_time }) }.sorted { ($0.items.first?.start_time ?? 0) > ($1.items.first?.start_time ?? 0) }
@@ -32,7 +36,7 @@ struct ExploreScreen: View {
         }
         .refreshable { await load() }
         .navigationTitle(isSelecting ? "\(selected.count) selected" : "Explore")
-        .searchable(text: $text, prompt: session.config.semanticSearch ? "Describe what you're looking for" : "Name, plate or object")
+        .searchable(text: $text, placement: placement, prompt: session.config.semanticSearch ? "Describe what you're looking for" : "Name, plate or object")
         .searchSuggestions {
             if text.isEmpty {
                 ForEach(saved) { item in

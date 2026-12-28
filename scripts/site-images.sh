@@ -11,5 +11,6 @@ for lang rows in en "886 1108" de "790 1012"; do
   magick $screens/$lang/iphone-proxy.jpg -fill black -draw "$dots" -resize 660x -quality 82 $out/$lang-proxy.webp
   magick $screens/$lang/ipad-live.jpg -resize 1600x -quality 82 $out/$lang-ipad.webp
 done
-magick Marketing/AppStore/export/en-US/header.png -resize 1200x630^ -gravity center -extent 1200x630 -quality 88 $out/share.jpg
+# The whole scene, with a little more wall above it.
+magick Marketing/AppStore/export/en-US/header.png -crop 3440x1646+400+0 +repage -background '#0b7a5c' -gravity south -extent 3440x1806 -resize 1200x630! -quality 88 $out/share.jpg
 magick -background none assets/icon.svg -resize 180x180 $out/icon.png

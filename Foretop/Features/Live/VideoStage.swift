@@ -66,7 +66,7 @@ struct VideoStage<Picture: View, Overlay: View, Badges: View, Controls: View, Pa
     }
 
     private var video: some View {
-        ZoomableView(isEnabled: canZoom, onTap: isFullScreen ? { toggleControls() } : nil, onPullDown: isFullScreen ? { leave() } : nil) { picture }
+        ZoomableView(isEnabled: canZoom, onTap: isFullScreen && !keepsControls ? { toggleControls() } : nil, onPullDown: isFullScreen ? { leave() } : nil) { picture }
             .overlay { overlay.aspectRatio(aspect, contentMode: .fit) }
             .overlay(alignment: .topTrailing) {
                 if !isFullScreen { VStack(alignment: .trailing) { badges }.padding(10) }

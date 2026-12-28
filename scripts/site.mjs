@@ -237,5 +237,3 @@ for (const language of ["en", "de"]) {
 }
 writeFileSync(new URL("docs/.nojekyll", root), "")
 copyFileSync(new URL("assets/icon.svg", root), new URL("docs/assets/icon.svg", root))
-copyFileSync(new URL("Marketing/AppStore/assets/Archivo.woff2", root), new URL("docs/assets/Archivo.woff2", root))
-copyFileSync(new URL("Marketing/AppStore/assets/OFL.txt", root), new URL("docs/assets/Archivo-OFL.txt", root))

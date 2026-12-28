@@ -1,31 +1,35 @@
-@font-face { font-family: Archivo; src: url(assets/Archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
 * { box-sizing: border-box; margin: 0; }
-body { background: #ddd; font-family: Archivo, sans-serif; }
-.slide { position: relative; overflow: hidden; }
-.iphone { width: 1320px; height: 2868px; }
-.ipad { width: 2752px; height: 2064px; }
-.single .slide { position: fixed; inset: 0; }
-.bone { background: #f2efe6; color: #051213; }
-.night { background: #0d2022; color: #f2efe6; }
-.green { background: #0b7a5c; color: #fff; }
+body { background: #ddd; font-family: -apple-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+main { position: relative; overflow: hidden; }
+main > div > * { position: absolute; }
+.ground { top: 0; bottom: 0; }
 
-h1 { position: absolute; font-weight: 650; font-stretch: 112%; letter-spacing: -.022em; line-height: 1.06; text-wrap: balance; }
-.iphone h1 { left: 96px; right: 80px; font-size: 118px; }
-.iphone .top { top: 124px; }
-.iphone .bottom { bottom: 150px; }
-.ipad h1 { left: 150px; right: 150px; top: 142px; font-size: 116px; }
+h1 { font-weight: 700; letter-spacing: -.024em; line-height: 1.06; text-wrap: balance; }
+h1.bone { color: #051213; }
+h1.night { color: #f2efe6; }
+h1.green { color: #fff; }
+h1.iphone { top: 128px; padding: 0 84px; font-size: 128px; }
+h1.iphone.low { top: auto; bottom: 150px; }
+h1.ipad { top: 142px; padding: 0 150px; font-size: 132px; }
 
 /* A plain device outline around an untouched screen. */
-.device { position: absolute; background: #0a0c0d; }
-.iphone .device { left: 96px; width: 1128px; padding: 26px; border-radius: 182px; }
-.iphone .device .screen { border-radius: 156px; }
-.ipad .device { left: 150px; width: 2452px; padding: 52px; border-radius: 108px; }
-.ipad .device .screen { border-radius: 58px; }
+.device { background: #0a0c0d; box-shadow: inset 0 0 0 5px #33393a, 0 0 0 2px #0a0c0d; }
 .screen { position: relative; overflow: hidden; }
 .screen img { display: block; width: 100%; }
-.low { top: 560px; }
-.high { bottom: 560px; }
-.ipad .device { top: 400px; }
+.island { position: absolute; border-radius: 999px; background: #000; }
 
 /* Simulator pictures leave password fields empty; a device shows dots. */
-.dots { position: absolute; left: 9.1%; font: 600 27px/1 -apple-system, system-ui; letter-spacing: 1px; color: #000; transform: translateY(-50%); }
+.dots { position: absolute; left: 9.1%; font-weight: 600; line-height: 1; letter-spacing: 1px; color: #000; transform: translateY(-50%); }
+
+.art { display: block; }
+.box { border: solid #ffb545; }
+.tag { padding: .22em .55em .26em; background: #ffb545; color: #051213; font-weight: 700; line-height: 1.2; }
+.panel { border-radius: 72px; background: #fff; box-shadow: 0 30px 70px rgb(0 20 20 / .32); }
+.panel svg { position: absolute; }
+.alert { display: flex; align-items: center; gap: 34px; width: 1040px; padding: 38px 44px 38px 38px; border-radius: 66px; background: #fff; color: #051213; box-shadow: 0 30px 70px rgb(0 20 20 / .32); transform-origin: 0 0; }
+.alert img { width: 122px; }
+.alert div { flex: 1; }
+.alert b, .alert span { display: block; font-size: 50px; line-height: 1.25; letter-spacing: -.01em; }
+.alert em { align-self: start; font: 400 40px/1.5 -apple-system, system-ui; color: #66706d; }
+.field { display: flex; align-items: center; gap: 30px; height: 190px; padding: 0 56px; border-radius: 95px; background: #fff; color: #051213; font-size: 80px; font-weight: 500; letter-spacing: -.015em; box-shadow: 0 30px 70px rgb(0 20 20 / .32); }
+.field i { width: 7px; height: 92px; margin-left: -18px; border-radius: 4px; background: #0b7a5c; }

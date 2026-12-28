@@ -1,7 +1,7 @@
 import XCTest
 
-/// Full screen, Birdseye and its switch. Needs the demo server in `STORE_URL`.
-@MainActor final class FullScreenTests: XCTestCase {
+/// Full screen, Birdseye and its switch, and search. Needs the demo server in `STORE_URL`.
+@MainActor final class ScreenTests: XCTestCase {
     private var app: XCUIApplication!
     private var isPhone: Bool { UIDevice.current.userInterfaceIdiom == .phone }
 
@@ -10,7 +10,7 @@ import XCTest
         try XCTSkipIf(server.isEmpty, "Needs the demo server")
         XCUIDevice.shared.orientation = .portrait
         app = XCUIApplication()
-        app.launchArguments = arguments
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"] + arguments
         app.launchEnvironment = ["SEED_SERVERS": #"[{"profile":{"id":"11111111-2222-3333-4444-555555555555","name":"Home","url":"\#(server)","username":"reviewer","pinnedCertificates":[]},"secrets":{"password":"demo","headers":[]}}]"#].merging(environment) { $1 }
         app.launch()
     }
@@ -105,5 +105,18 @@ import XCTest
         try shot("options")
         app.buttons["Birdseye"].tap()
         XCTAssertTrue(tile.waitForExistence(timeout: 5))
+    }
+
+    func testSearch() async throws {
+        try launch(["OPEN_LINK": "/explore"])
+        let field = app.searchFields.firstMatch
+        if !field.waitForExistence(timeout: 20) { app.navigationBars.buttons["Search"].firstMatch.tap() }
+        XCTAssertTrue(field.waitForExistence(timeout: 3))
+        field.tap()
+        field.typeText("courier with a parcel\n")
+        await pause(4)
+        try shot("search")
+        XCTAssertFalse(app.staticTexts["Cat"].exists, "Only couriers match")
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Person'")).firstMatch.exists)
     }
 }
